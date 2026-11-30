@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a code change by proving it works for a user, then fix what matters. Runs the app like a user (screenshots, video, logs), sends parallel reviewers (correctness, tests, security, user flow, plus any the repo defines), has a skeptic try to disprove each finding, scores them 0 to 10, fixes the important ones and re-checks until it can ship. Use for "/review", "review this PR/branch/change", or one lens like "/review security".
+description: Review a code change by proving it works for a user, then fix what matters. Runs the app like a user (screenshots, video, logs), sends parallel reviewers (correctness, tests, security, user flow, plus any the repo defines), has a skeptic try to disprove each finding, scores them 0 to 10, fixes the important ones and re-checks until it can ship. Use for "/review", "review this PR/branch/change", one lens like "/review security", or "/review setup" to study an app and decide which reviews and end-to-end tests it needs.
 ---
 
 # Review
@@ -14,6 +14,7 @@ Lint, type checks and the existing test suite are assumed to run in CI. Run them
 - `/review` (default): proof run, every lens that fits the change, then fix and re-check until **Ship** or a stop.
 - `/review <lens>`: one lens only, for example `/review security`, `/review flow`, `/review tests`. Same scoring and fix loop.
 - `/review report` (or `/review <lens> report`): find and score, change nothing. Use it on someone else's PR, or when work-loop calls this skill.
+- `/review setup`: study the app and write its `REVIEW.md`: how to run it, which reviewers to turn on and why, and the end-to-end tests for its critical journeys. Follow [setup.md](references/setup.md) instead of the steps below.
 - `$review ...` in Codex works the same.
 
 Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`, `tests`, `security`, `flow`, plus [repo lenses](references/lenses/repo-lens.md) defined in the repo's `REVIEW.md`.
@@ -32,7 +33,7 @@ Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`,
 
 1. Find the change: the PR, branch or path the user named; otherwise the current branch against its base (`git merge-base HEAD origin/<default>`), plus uncommitted work.
 2. Find the **intent**: `INTENT.md`, the PR description, linked issue, commit messages, or the user's words. Write it in 1 to 2 sentences: what should a user be able to do now? If there is no intent anywhere, infer it from the diff and label it inferred.
-3. Read the repo's `REVIEW.md` (root, `.claude/`, `.agents/` or `docs/`), plus `CLAUDE.md` / `AGENTS.md`. If there is no `REVIEW.md`, work out how to run the app from the README and package files, note what you guessed, and offer at the end to write one from [the template](templates/REVIEW.md).
+3. Read the repo's `REVIEW.md` (root, `.claude/`, `.agents/` or `docs/`), plus `CLAUDE.md` / `AGENTS.md`. If there is no `REVIEW.md`, work out how to run the app from the README and package files, note what you guessed, and offer at the end to run `/review setup`.
 4. Make a state folder `.review/<branch>/` (add `.review/` to `.git/info/exclude`, never commit it): `ledger.json`, `proofs/`, `pack.md`.
 
 ## 2. Risk map

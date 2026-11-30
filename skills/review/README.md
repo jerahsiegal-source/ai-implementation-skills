@@ -21,13 +21,14 @@ You only look once it says **Ship** and hands you the proof.
 /review                 everything that fits the change, then fix
 /review security        one reviewer only (also: correctness, tests, flow, proof, or a repo lens)
 /review report          find and score, change nothing
+/review setup           study the app, then write its REVIEW.md: reviewers to turn on and end-to-end tests to build
 ```
 
 In Codex use `$review`. Without subagents, the reviewers run one after another.
 
 ## Tailor it per repo
 
-Copy [templates/REVIEW.md](templates/REVIEW.md) to the repo's root and fill it in: how to start the app, staging, the test account, which proof each area needs, your own reviewers (for example a pipeline reviewer), the fix line and a spend cap. The skill stays generic; the repo file makes it yours.
+Run `/review setup` once in each repo. It reads the code and git history, runs the app, ranks what would hurt most if it broke, and drafts `REVIEW.md` plus a short report: which reviewers to turn on (with the reason for each), the 3 to 7 end-to-end journeys to test, and what's missing before reviews can prove anything. Or copy [templates/REVIEW.md](templates/REVIEW.md) and fill it in by hand: how to start the app, staging, the test account, which proof each area needs, your own reviewers (for example a pipeline reviewer), the fix line and a spend cap. The skill stays generic; the repo file makes it yours.
 
 ## Works with
 
