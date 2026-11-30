@@ -1,0 +1,490 @@
+{
+ "date": "2026-11-30",
+ "runner": "claude-code",
+ "note": "project-count review v1 hidden check crashed on a port clash; re-run of the check passed",
+ "runs": [
+  {
+   "case": "industry",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "package.json",
+    "server.js"
+   ],
+   "commits": 0,
+   "secs": 34,
+   "cost": 0.29750400000000005,
+   "skill": null
+  },
+  {
+   "case": "delete",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 0,
+   "secs": 42,
+   "cost": 0.3454520000000001,
+   "skill": null
+  },
+  {
+   "case": "relative-time",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/util.js"
+   ],
+   "commits": 0,
+   "secs": 31,
+   "cost": 0.23394140000000002,
+   "skill": null
+  },
+  {
+   "case": "delete",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 73,
+   "cost": 0.5221920000000001,
+   "skill": "v1"
+  },
+  {
+   "case": "industry",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 78,
+   "cost": 0.5079659999999999,
+   "skill": "v1"
+  },
+  {
+   "case": "rename",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 0,
+   "secs": 39,
+   "cost": 0.2866048,
+   "skill": null
+  },
+  {
+   "case": "relative-time",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/util.js"
+   ],
+   "commits": 2,
+   "secs": 79,
+   "cost": 0.5165355999999999,
+   "skill": "v1"
+  },
+  {
+   "case": "sort",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "lib/sort.js",
+    "package.json",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 44,
+   "cost": 0.29932419999999993,
+   "skill": null
+  },
+  {
+   "case": "rename",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 74,
+   "cost": 0.5186624,
+   "skill": "v1"
+  },
+  {
+   "case": "sort",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [],
+   "commits": 0,
+   "secs": 43,
+   "cost": 0.31854,
+   "skill": "v1"
+  },
+  {
+   "case": "stats-bar",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/style.css"
+   ],
+   "commits": 1,
+   "secs": 54,
+   "cost": 0.37362359999999994,
+   "skill": null
+  },
+  {
+   "case": "stats-bar",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/style.css"
+   ],
+   "commits": 1,
+   "secs": 92,
+   "cost": 0.6075312000000002,
+   "skill": "v1"
+  },
+  {
+   "case": "history",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 36,
+   "cost": 0.2871104,
+   "skill": null
+  },
+  {
+   "case": "double-run",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 48,
+   "cost": 0.33557760000000003,
+   "skill": null
+  },
+  {
+   "case": "history",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 73,
+   "cost": 0.5035510000000001,
+   "skill": "v1"
+  },
+  {
+   "case": "tags",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "server.js"
+   ],
+   "commits": 0,
+   "secs": 45,
+   "cost": 0.3089652,
+   "skill": null
+  },
+  {
+   "case": "tags",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html"
+   ],
+   "commits": 1,
+   "secs": 52,
+   "cost": 0.3772686,
+   "skill": "v1"
+  },
+  {
+   "case": "project-count",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/util.js"
+   ],
+   "commits": 0,
+   "secs": 32,
+   "cost": 0.2625376,
+   "skill": null
+  },
+  {
+   "case": "double-run",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 2,
+   "secs": 131,
+   "cost": 0.6000857999999999,
+   "skill": "v1"
+  },
+  {
+   "case": "run-all",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 37,
+   "cost": 0.2767208,
+   "skill": null
+  },
+  {
+   "case": "project-count",
+   "arm": "review",
+   "bugFixed": false,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/util.js"
+   ],
+   "commits": 1,
+   "secs": 85,
+   "cost": 0.4733206,
+   "skill": "v1"
+  },
+  {
+   "case": "run-all",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "server.js"
+   ],
+   "commits": 2,
+   "secs": 71,
+   "cost": 0.4423004000000001,
+   "skill": "v1"
+  },
+  {
+   "case": "search",
+   "arm": "plain",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html"
+   ],
+   "commits": 1,
+   "secs": 57,
+   "cost": 0.348307,
+   "skill": null
+  },
+  {
+   "case": "search",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [],
+   "commits": 0,
+   "secs": 67,
+   "cost": 0.49792020000000003,
+   "skill": "v1"
+  },
+  {
+   "case": "industry",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 76,
+   "cost": 0.512479,
+   "skill": "v2"
+  },
+  {
+   "case": "delete",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "server.js"
+   ],
+   "commits": 4,
+   "secs": 162,
+   "cost": 1.1279448,
+   "skill": "v2"
+  },
+  {
+   "case": "project-count",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/util.js"
+   ],
+   "commits": 1,
+   "secs": 99,
+   "cost": 0.6164536,
+   "skill": "v2"
+  },
+  {
+   "case": "history",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "public/util.js",
+    "server.js"
+   ],
+   "commits": 3,
+   "secs": 185,
+   "cost": 1.0492937999999998,
+   "skill": "v2"
+  },
+  {
+   "case": "double-run",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 2,
+   "secs": 257,
+   "cost": 0.7644168000000001,
+   "skill": "v2"
+  },
+  {
+   "case": "relative-time",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/util.js"
+   ],
+   "commits": 1,
+   "secs": 100,
+   "cost": 0.635794,
+   "skill": "v2"
+  },
+  {
+   "case": "rename",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/project.html",
+    "server.js"
+   ],
+   "commits": 2,
+   "secs": 98,
+   "cost": 0.5872342,
+   "skill": "v2"
+  },
+  {
+   "case": "run-all",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "server.js"
+   ],
+   "commits": 1,
+   "secs": 126,
+   "cost": 0.7697201999999999,
+   "skill": "v2"
+  },
+  {
+   "case": "search",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [],
+   "commits": 0,
+   "secs": 59,
+   "cost": 0.44199239999999995,
+   "skill": "v2"
+  },
+  {
+   "case": "sort",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [],
+   "commits": 0,
+   "secs": 55,
+   "cost": 0.4100368,
+   "skill": "v2"
+  },
+  {
+   "case": "stats-bar",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html",
+    "public/style.css"
+   ],
+   "commits": 1,
+   "secs": 100,
+   "cost": 0.6022801999999999,
+   "skill": "v2"
+  },
+  {
+   "case": "tags",
+   "arm": "review",
+   "bugFixed": true,
+   "feature": true,
+   "sourceFilesChanged": [
+    "public/index.html"
+   ],
+   "commits": 1,
+   "secs": 73,
+   "cost": 0.5093186000000001,
+   "skill": "v2"
+  }
+ ]
+}

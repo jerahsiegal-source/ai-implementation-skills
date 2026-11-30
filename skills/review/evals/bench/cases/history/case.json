@@ -1,0 +1,5 @@
+{
+  "id": "history",
+  "intent": "Each project keeps its past reports. The project page lists them by date under Past reports, and clicking one shows that report.",
+  "set": "hard"
+}

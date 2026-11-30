@@ -7,6 +7,7 @@ async function tick() {
   if (r.status !== 200) return;
   const job = await r.json();
   try {
+    await new Promise((r) => setTimeout(r, Number(process.env.REPORT_MS || 1500))); // real reports take a while
     const report = buildReport(job.input);
     await fetch(`${API}/internal/done/${job.id}`, { method: "POST", body: JSON.stringify({ report }) });
     console.log(`job ${job.id} done`);
@@ -15,5 +16,10 @@ async function tick() {
     console.log(`job ${job.id} failed: ${e.message}`);
   }
 }
-setInterval(() => tick().catch((e) => console.log("worker:", e.message)), 300);
+let busy = false;
+setInterval(() => {
+  if (busy) return;
+  busy = true;
+  tick().catch((e) => console.log("worker:", e.message)).finally(() => { busy = false; });
+}, 300);
 console.log(`worker polling ${API}`);

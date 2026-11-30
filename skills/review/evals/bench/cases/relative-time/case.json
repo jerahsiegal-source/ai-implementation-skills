@@ -1,4 +1,5 @@
 {
   "id": "relative-time",
-  "intent": "Dates show as relative time ('5 minutes ago', '2 days ago') instead of calendar dates, so people can see at a glance how fresh a project or report is."
+  "intent": "Dates show as relative time ('5 minutes ago', '2 days ago') instead of calendar dates, so people can see at a glance how fresh a project or report is.",
+  "set": "easy"
 }

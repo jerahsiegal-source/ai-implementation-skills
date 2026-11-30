@@ -1,0 +1,5 @@
+{
+  "id": "double-run",
+  "intent": "Running a report twice never creates a second job. While a report is queued or being built, pressing Run report again reuses the job already in progress, and the button is disabled while it runs, so the worker never builds the same report twice.",
+  "set": "hard"
+}

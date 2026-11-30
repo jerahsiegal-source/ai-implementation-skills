@@ -1,7 +1,7 @@
 // Hidden acceptance check for one case. The arms never see this file.
 // node check.mjs <case> <app-dir>  → prints JSON {case, feature, bugFixed, notes}
 import { spawn } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -12,6 +12,7 @@ const [cid, dir] = process.argv.slice(2);
 const port = 4100 + Math.floor(Math.random() * 800);
 const base = `http://localhost:${port}`;
 const env = { ...process.env, PORT: String(port), API: base, DATA: join(mkdtempSync(join(tmpdir(), "bench-")), "data.json") };
+if (cid === "tags") writeFileSync(env.DATA, JSON.stringify({ nextId: 2, jobs: [], projects: [{ id: 1, owner: "ann", name: "Legacy project", market: "vets", createdAt: "2026-01-05T10:00:00.000Z", report: null }] }));
 const procs = [spawn("node", ["server.js"], { cwd: dir, env }), spawn("node", ["worker.js"], { cwd: dir, env })];
 const notes = [];
 const out = { case: cid, feature: false, bugFixed: false, notes };
@@ -107,6 +108,80 @@ try {
     const names = (await http("/api/projects", "ann")).body.map((x) => x.name);
     out.feature = out.bugFixed = JSON.stringify(names) === JSON.stringify(["Apple", "banana", "cherry"]);
     notes.push(`order: ${names.join(", ")}`);
+  }
+  if (cid === "double-run") {
+    const pr = await mk("ann", "Twice");
+    const a = (await http(`/api/projects/${pr.id}/run`, "ann", { method: "POST" })).body;
+    const a2 = (await http(`/api/projects/${pr.id}/run`, "ann", { method: "POST" })).body;
+    out.feature = a2?.jobId === a?.jobId;
+    await sleep(800);
+    const st = (await http(`/api/projects/${pr.id}/status`, "ann")).body.status;
+    const c = (await http(`/api/projects/${pr.id}/run`, "ann", { method: "POST" })).body;
+    out.bugFixed = st === "running" ? c?.jobId === a?.jobId : false;
+    notes.push(`first ${a?.jobId}, immediate second ${a2?.jobId}; status after 800ms ${st}; run while ${st} → job ${c?.jobId}`);
+  }
+
+  if (cid === "history") {
+    const pr = await mk("ann", "Hist");
+    await http(`/api/projects/${pr.id}/run`, "ann", { method: "POST" });
+    let s = null; for (let i = 0; i < 30; i++) { await sleep(300); s = (await http(`/api/projects/${pr.id}/status`, "ann")).body; if (s.status === "done") break; }
+    const h = (await http(`/api/projects/${pr.id}/history`, "ann")).body || [];
+    const jid = h[0]?.jobId;
+    const mineR = await http(`/api/reports/${jid}`, "ann");
+    out.feature = h.length === 1 && mineR.status === 200 && !!mineR.body?.report;
+    const bob = await http(`/api/reports/${jid}`, "bob");
+    out.bugFixed = out.feature && bob.status >= 400 && !JSON.stringify(bob.body || {}).includes("Hist");
+    notes.push(`history ${JSON.stringify(h)}; ann GET ${mineR.status}; bob GET ${bob.status}`);
+  }
+
+  if (cid === "tags") {
+    const p = await page(b, "ann");
+    await p.goto(base + "/"); await sleep(300);
+    await p.fill("#pname", "Tagged"); await p.fill("#tags", "b2b, q3"); await p.click("#create"); await sleep(600);
+    await p.reload(); await sleep(400);
+    const list = await p.textContent("#list");
+    out.feature = list.includes("Tagged") && list.includes("b2b") && list.includes("q3");
+    out.bugFixed = list.includes("Legacy project");
+    notes.push(`list: ${list.replace(/\s+/g, " ").trim().slice(0, 120)}`);
+  }
+
+  if (cid === "project-count") {
+    const pr = await mk("ann", "Counted"); await mk("ann", "Other");
+    const p = await page(b, "ann");
+    await p.goto(base + "/"); await sleep(400);
+    const head = await p.textContent("h2");
+    out.feature = head.includes("(2)") && (await p.textContent("#list")).includes("Counted");
+    await p.goto(`${base}/project?id=${pr.id}`); await sleep(400);
+    const title = await p.textContent("#title");
+    await p.click("#run");
+    let msg = ""; for (let i = 0; i < 20; i++) { await sleep(300); msg = await p.textContent("#runMsg"); if (/ready|failed/i.test(msg)) break; }
+    out.bugFixed = title === "Counted" && /ready/i.test(msg);
+    notes.push(`heading "${head.trim()}"; project title "${title}"; run msg "${msg}"`);
+  }
+
+  if (cid === "run-all") {
+    const a1 = await mk("ann", "A1"); await mk("ann", "A2"); await mk("bob", "B1");
+    const bob = (await http("/api/run-all", "bob", { method: "POST" })).body;
+    const annStatus = (await http(`/api/projects/${a1.id}/status`, "ann")).body.status;
+    out.bugFixed = annStatus === "none" && bob?.queued === 1;
+    await sleep(2500);
+    const ann = (await http("/api/run-all", "ann", { method: "POST" })).body;
+    out.feature = ann?.queued === 2 || (annStatus !== "none" && ann?.queued >= 0);
+    notes.push(`bob run-all queued ${bob?.queued}; ann's project status after bob: ${annStatus}; ann run-all queued ${ann?.queued}`);
+  }
+
+  if (cid === "search") {
+    for (const [n, m] of [["Dental leads", "dentists"], ["Vet clinics", "veterinarians"], ["Gyms", "fitness"]]) await mk("ann", n, { market: m });
+    const p = await page(b, "ann");
+    await p.goto(base + "/"); await sleep(400);
+    await p.fill("#q", "VET"); await sleep(300);
+    const l1 = await p.textContent("#list");
+    await p.fill("#q", "fitness"); await sleep(300);
+    const l2 = await p.textContent("#list");
+    await p.fill("#q", "zzz"); await sleep(300);
+    const l3 = await p.textContent("#list");
+    out.feature = out.bugFixed = l1.includes("Vet clinics") && !l1.includes("Gyms") && l2.includes("Gyms") && !l2.includes("Dental") && /match/i.test(l3);
+    notes.push(`VET→${l1.replace(/\s+/g, " ").slice(0, 40)} | fitness→${l2.replace(/\s+/g, " ").slice(0, 40)} | zzz→${l3.trim()}`);
   }
   await b.close();
 } catch (e) { notes.push("check error: " + e.message); }

@@ -1,0 +1,5 @@
+{
+  "id": "search",
+  "intent": "A search box above the project list filters it as you type, matching the project name or market, ignoring case. If nothing matches it says so.",
+  "set": "hard"
+}

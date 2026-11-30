@@ -71,6 +71,8 @@ fix: <smallest fix>
 
 Or `No findings.` Reviewers report only what they can point to.
 
+**Small change?** One area, about 50 changed lines or fewer, Normal tier: you may run the lenses one after another in this session instead of as subagents, to save time and tokens. Still do every lens and the skeptic pass, and label the pack "single-context review". Anything bigger, or High tier, uses subagents.
+
 **No subagents?** (Some Codex setups.) Run the lenses one at a time in this session. Before each, re-read only its inputs, and label the pack "single-context review".
 
 ## 5. Merge, disprove, score
@@ -111,6 +113,16 @@ Write `.review/<branch>/pack.md` using [the pack format](references/proof-pack.m
 - **Rounds and cost.**
 
 If `visualize` is installed, offer to turn the pack into a page. If a PR is open and the user asked to update it, put a short **Review** section in the PR description: verdict, rounds, the score table, and how it was proven. Never post screenshots that might show secrets or real customer data.
+
+## Before you reply
+
+Check each, and fix what's missing before you answer:
+- `.review/<branch>/pack.md` exists and follows the pack format.
+- Every changed behavior has a row in Proofs. Every screen flow has a video and screenshots from `scripts/proof.mjs` (desktop, plus phone if a screen changed).
+- `ledger.json` lists every finding with its score and status.
+- Every fixed finding has its repro passing after the fix.
+
+These hold for small changes too. Small changes may skip subagents, never the proof.
 
 ## Teach the repo
 

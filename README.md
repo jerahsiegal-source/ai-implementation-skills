@@ -29,6 +29,7 @@ Each skill is tested on my own work first. Many of them come with a LinkedIn pos
 | [skill-review](skills/skill-review) | Monthly check: right-first-try rate from real use plus blind lab tests, then keep, fix or cut each skill | _LinkedIn post coming_ |
 | [deslop](skills/deslop) | Removes the patterns that make writing read as AI-generated, flags vague claims with `[NEEDS SPECIFIC]` instead of inventing details, and keeps every fact. Works alone or as the last pass of another writing skill | _LinkedIn post coming_ |
 | [my-voice](skills/my-voice) | Learns how you write from a short interview and your real messages, then drafts emails, texts and posts that sound like you. Your profile stays private on your computer | _LinkedIn post coming_ |
+| [review](skills/review) | Code review that proves the change works for a user: runs the app and records video and screenshots, sends parallel reviewers (correctness, tests, security, user flow, plus your repo's own), scores findings 0–10 and fixes everything at 5 or above. Tailor it per repo with a `REVIEW.md` | _LinkedIn post coming_ |
 
 **The two work as a pair:** Intent Brief defines *what* and *why*, and Work Loop gets it to done. They run in Claude Code and Codex.
 

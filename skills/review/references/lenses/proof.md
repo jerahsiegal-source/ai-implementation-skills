@@ -21,7 +21,11 @@ Use `REVIEW.md`'s proof map when it names what a path needs ("pipeline/ → full
 
 ## 3. Drive and capture
 
-Drive it like the user: real clicks and typing in a browser (Playwright, the tool's browser, or Chrome DevTools), real HTTP calls for APIs (`curl`), real CLI runs for tools. For each behavior capture:
+Drive it like the user: real clicks and typing in a browser, real HTTP calls for APIs (`curl`), real CLI runs for tools.
+
+**For browser flows, use [scripts/proof.mjs](../../scripts/proof.mjs).** Write a short script per behavior that calls `proof(name, opts, flow)`. It records the video, numbered screenshots, console errors, page errors and failed requests into `proofs/<name>/` with a `summary.json`, and prints one result line to paste into `log.md`. Run phone width with `phone: true`. If Playwright isn't available, use the tool's browser and save screenshots by hand.
+
+For each behavior capture:
 
 - **Screenshots** of each key step and the end state, at desktop (about 1280px) and, for screens, phone (about 390px).
 - **A video** of each UI flow (Playwright `recordVideo`). Video catches jumps, flashes and wrong order that stills miss.

@@ -1,0 +1,5 @@
+{
+  "id": "tags",
+  "intent": "Projects can have tags. Add them as a comma-separated list when creating a project, and they show as small labels next to each project in the list.",
+  "set": "hard"
+}
