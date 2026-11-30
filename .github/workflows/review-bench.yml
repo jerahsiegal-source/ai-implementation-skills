@@ -1,0 +1,45 @@
+name: review-bench
+# Long run: plain Claude vs /review on the planted-bug bench. Start it from the Actions tab.
+# Needs a repository secret ANTHROPIC_API_KEY. Costs about $10-15 per full run.
+on:
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Comma-separated cases (empty = all 12)"
+        required: false
+        default: ""
+      arms:
+        description: "Arms to run"
+        required: false
+        default: "plain,review"
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Claude Code and Playwright
+        run: npm i -g @anthropic-ai/claude-code playwright@1.48.2 && npx playwright install --with-deps chromium
+      - name: Run the bench
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          NODE_PATH=$(npm root -g) node skills/review/evals/bench/run.mjs --out "$RUNNER_TEMP/bench" --jobs 4 --arms "${{ inputs.arms }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
+      - name: Summary
+        run: |
+          node -e '
+          const r=require(process.env.RUNNER_TEMP+"/bench/results.json");
+          const rows=r.map(x=>`| ${x.case} | ${x.arm} | ${x.bugFixed} | ${x.feature} | ${x.sourceFilesChanged.length} | ${x.secs}s | $${(x.cost||0).toFixed(2)} |`);
+          console.log(["| Case | Arm | Bug fixed | Feature works | Source files changed | Time | Cost |","|---|---|---|---|---|---|---|",...rows].join("\n"));
+          ' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-bench
+          path: |
+            ${{ runner.temp }}/bench/results.json
+            ${{ runner.temp }}/bench/*/result.json
+            ${{ runner.temp }}/bench/*/repo/.review/**
