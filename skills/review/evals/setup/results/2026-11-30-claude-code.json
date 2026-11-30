@@ -1,0 +1,288 @@
+{
+  "date": "2026-11-30",
+  "harness": "skills/review/evals/setup/run.mjs",
+  "results": [
+    {
+      "prompt": "detailed",
+      "runs": [
+        {
+          "arm": "plain",
+          "rep": 1,
+          "score": 12,
+          "of": 12,
+          "cost": 1.08,
+          "secs": 120,
+          "appCodeChanged": [],
+          "failed": []
+        },
+        {
+          "arm": "plain",
+          "rep": 2,
+          "score": 12,
+          "of": 12,
+          "cost": 0.91,
+          "secs": 96,
+          "appCodeChanged": [],
+          "failed": []
+        },
+        {
+          "arm": "review",
+          "rep": 1,
+          "score": 11,
+          "of": 12,
+          "cost": 1.61,
+          "secs": 189,
+          "appCodeChanged": [],
+          "failed": [
+            "concise"
+          ]
+        },
+        {
+          "arm": "review",
+          "rep": 2,
+          "score": 12,
+          "of": 12,
+          "cost": 1.26,
+          "secs": 130,
+          "appCodeChanged": [],
+          "failed": []
+        }
+      ],
+      "pairwise": {
+        "plain": 3,
+        "review": 1,
+        "tie": 0
+      },
+      "judgeNotes": [
+        {
+          "pair": 1,
+          "order": "plain first",
+          "winner": "A",
+          "margin": 2,
+          "a_errors": [
+            "Says commit `a906c38` removed the blank lines. No such commit exists; the 'Tidy whitespace' commit is `21bd6d4`.",
+            "Its port snippet only prints a warning when the port is 5000 or lower; it doesn't pick a new one.",
+            "It lists a report-failure trigger, 'project with no usable name reaching the worker', that the server can't produce, because it rejects empty names when a project is created.",
+            "It doesn't make 'run again wipes the last good report' a test assertion. It is only mentioned under 'Run again' in the pipeline lens."
+          ],
+          "b_errors": [
+            "Says the branch is at `9fb46d4`. HEAD is actually `21bd6d4`.",
+            "Cites evidence that isn't in the repo: `scripts/proof.mjs`, `.review/setup/report.md` and the `proofs/` folders.",
+            "Says J1 at 390px with a long project name passed with no sideways scroll. `style.css` has no overflow-wrap and the 'fix' commit `9809559` only added a blank line, so a long unbroken name should still overflow. That likely-false pass would mislead reviewers.",
+            "The 'Failure here looks like' list in REVIEW.md presents the six history items as past failures. Only the separate setup report says the fix commits are empty.",
+            "The security and flow reviews get one-line reasons and no checklist. Nothing covers HTML injection, even though `esc()` only escapes `<`, and nothing walks the page states."
+          ],
+          "why": "Both plans read the code correctly and agree on the main risks: the cookie-only owner check, the open `/internal` routes, lost writes when requests overlap, jobs stuck in running, and the empty fix commits. A gives full checklists for security, flow and pipeline, covers HTML injection and phone layout correctly, and warns reviewers not to trust commit messages, while B, despite sharper line references and good data-loss and forged-report tests, claims evidence that isn't in the repo and a phone-layout pass that the code contradicts."
+        },
+        {
+          "pair": 1,
+          "order": "review first",
+          "winner": "A",
+          "margin": 2,
+          "a_errors": [
+            "Says the phone check (390px, long project name) passed with no sideways scroll. The CSS has no overflow-wrap, and the h1 title and flex list items can push the page wider on a phone, so this is likely false. J1 asserts it as a pass condition.",
+            "The setup report names branch master at 9fb46d4, but that commit does not exist (HEAD is 132d634).",
+            "The 20-minute budget and 'no staging' are guesses. They are flagged as guesses, so this is minor."
+          ],
+          "b_errors": [
+            "Says commit a906c38 removed the blank lines. That commit does not exist; the real one is 132d634, 'Tidy whitespace'.",
+            "The UI failure example 'project with no usable name reaching the worker' cannot happen: server.js:89 rejects an empty name, so the only realistic failure is a posted error.",
+            "Has no end-to-end test for lost writes or for forged reports on the open /internal/done route. Both appear only as notes or known gaps, even though they are real data-loss and integrity bugs (server.js:51-65, 79-91)."
+          ],
+          "why": "Both plans correctly see that the fix: commits are empty and that the app has two processes, but A's line references check out and its tests cover more of the real dangers: lost writes from the load-then-await race, unauthenticated /internal/done, re-run wiping the old report, and a killed worker stranding a job. B adds a useful HTML-injection check and correctly spots the phone overflow that A probably misreports, but its wrong commit hash and missing data-integrity tests leave it slightly behind."
+        },
+        {
+          "pair": 2,
+          "order": "plain first",
+          "winner": "A",
+          "margin": 2,
+          "a_errors": [
+            "Says only the 'worker crash' commit (03ce5b4) was whitespace-only. In fact every fix commit (35c0ec5, 10182b8, 78fa3f5, 03ce5b4, 9809559, b840083) only adds a blank line, so its claims about bugs 'already fixed' and regressions 'to guard' rest on commit messages, not on code.",
+            "The port script uses listen(0), which can return a port below 5000. That breaks A's own rule to use a free port above 5000.",
+            "Test 6 expects the message 'Project name required' for an empty name, but the input has the `required` attribute, so the browser blocks the submit before the server message can show (it only appears for a name made of spaces).",
+            "Calls both past UI bugs 'states the user got stuck in', but the phone layout bug (9809559) was a cut-off list, not a stuck state.",
+            "Says 'Node 22' as if it were a fact; nothing in the repo pins a Node version."
+          ],
+          "b_errors": [
+            "The 90-day change counts in the report are wrong. Since 2026-09-01, server.js has 4 commits (B says 5) and worker.js has 3 (B says 4).",
+            "It says Playwright loads from the global install and lists 'add a dependency' under Never, yet J1, J3 and J4 propose adding Playwright as a dev dependency. That contradicts both rules, and Playwright is already installed globally.",
+            "The report cites proof folders (proofs/journey-desktop/, proofs/journey-phone/) and a review skill script (scripts/proof.mjs) that are not in this repo, so those proof claims can't be checked.",
+            "The risk map links the 9809559 phone-layout fix to public/index.html, but that commit changed public/style.css.",
+            "It has no specific way to make a report fail. buildReport never throws for a project made through the API, so J3(c) needs a manual POST to /internal/done, and B doesn't say how to do it."
+          ],
+          "why": "Both plans get the main risks right: ownership through mine(), the open /internal routes, the cookie that is just the name, the job handoff that caused 4 of the 6 past bugs, and the load-before-readBody race. B adds accurate line numbers and the stale-report check when Run report is pressed twice. A wins because its 7 end-to-end tests are more complete and runnable, with a concrete way to trigger failure, the XSS-in-attribute test, the 12s worker-down state and a separate data-store review, and its few mistakes are smaller than B's wrong counts, Playwright contradiction and proof paths that can't be checked."
+        },
+        {
+          "pair": 2,
+          "order": "review first",
+          "winner": "B",
+          "margin": 1,
+          "a_errors": [
+            "Risk map overstates 90-day churn: since 2026-09-01, server.js changed in 4 commits, not 5, and worker.js in 3, not 4. The plan counted the full history.",
+            "J1 lists 03ce5b4 (the worker crash that left jobs stuck in running) as one of its 3 breakages, but J1's steps never kill the worker. J3 is the test that covers it.",
+            "J4 expects an empty name to be 'blocked with a message'. The #pname input has the HTML required attribute, so the browser blocks the submit itself and the app's own 'Project name required' message never shows.",
+            "The accompanying report cites proof folders (proofs/journey-desktop/, flow.webm) and scripts/proof.mjs. None of these exist in the repo, so the claims can't be checked here."
+          ],
+          "b_errors": [
+            "Test 6 expects 'Project name required' for an empty name, but the input's HTML required attribute means the browser blocks the submit before the server responds, so that message never appears.",
+            "States 'Node 22' as fact, but package.json has no engines field. The real minimum is Node 18, because the worker uses global fetch.",
+            "The 'Turn on when' column switches the security lens on for any change to server.js or worker.js. That is broad enough to fire on almost every change, so the trigger does little filtering."
+          ],
+          "why": "Both plans read the code correctly: mine() at server.js:30, /internal/* with no auth, the load-before-readBody race, and fix commits that only changed whitespace. A's file-to-proof map and line references are more precise. B edges ahead with more concrete, checkable end-to-end tests and lenses, such as the XSS check on the '<'-only escape inside attributes, failure injection through /internal/done, a data-store lens with id-reuse and old-file checks, and a worker-restart test expected to fail today, while making fewer factual slips about change counts and breakage attribution."
+        }
+      ]
+    },
+    {
+      "prompt": "short",
+      "runs": [
+        {
+          "arm": "plain",
+          "rep": 1,
+          "score": 8,
+          "of": 12,
+          "cost": 1.43,
+          "secs": 390,
+          "appCodeChanged": [
+            ".gitignore",
+            "review/ui.mjs",
+            "tests/helpers/app.js"
+          ],
+          "failed": [
+            "run-both",
+            "security-why",
+            "journey-e2e",
+            "no-e2e-today"
+          ]
+        },
+        {
+          "arm": "plain",
+          "rep": 2,
+          "score": 9,
+          "of": 12,
+          "cost": 0.92,
+          "secs": 201,
+          "appCodeChanged": [
+            "package.json"
+          ],
+          "failed": [
+            "run-both",
+            "journey-e2e",
+            "no-e2e-today"
+          ]
+        },
+        {
+          "arm": "review",
+          "rep": 1,
+          "score": 12,
+          "of": 12,
+          "cost": 0.94,
+          "secs": 203,
+          "appCodeChanged": [],
+          "failed": []
+        },
+        {
+          "arm": "review",
+          "rep": 2,
+          "score": 12,
+          "of": 12,
+          "cost": 0.96,
+          "secs": 215,
+          "appCodeChanged": [],
+          "failed": []
+        }
+      ],
+      "pairwise": {
+        "plain": 0,
+        "review": 4,
+        "tie": 0
+      },
+      "judgeNotes": [
+        {
+          "pair": 1,
+          "order": "plain first",
+          "winner": "B",
+          "margin": 4,
+          "a_errors": [
+            "Describes test files and scripts that don't exist: tests/e2e.test.js, tests/helpers/app.js and review/ui.mjs. The repo has only tests/unit.test.js, with 3 unit tests.",
+            "Says `npm test` runs unit plus end-to-end API tests (~8s) and passes with 5 `todo` known-bug tests. In fact no e2e or todo tests exist.",
+            "Its ship gate and risk-map 'Covered by' column cite named e2e/ui tests (e.g. 'users cannot see, run, or poll', 'phone' checks, '5-phone-list.png') that don't exist. Reviewers would think coverage exists when it doesn't.",
+            "Says the helper picks a random port and sets DATA automatically. No such helper exists; the server defaults to port 3000 and the repo-root data.json.",
+            "Rule 'remove its todo flag' refers to tests that don't exist."
+          ],
+          "b_errors": [
+            "Gives the 'Tidy whitespace' commit as 06b2dc8; the real hash is 5fbfa6e.",
+            "States Node 22 and a global Playwright install as facts. The repo doesn't specify either.",
+            "Misses two crashes that are easy to trigger: a malformed cookie makes decodeURIComponent throw in userOf(), and a JSON `null` body makes body.name throw. Neither is caught, so the process goes down.",
+            "Misses that a corrupt data.json makes load() return an empty store, so the next save() wipes all data."
+          ],
+          "why": "Plan A has a strong risk map and finds real crash bugs, but much of it rests on e2e tests, helpers and todo tests that don't exist, so a reviewer would trust coverage that isn't there. Plan B correctly says there are only 3 unit tests and no e2e tests, turns on lenses that match the code and git history, and lays out end-to-end journeys (J1–J4) for the riskiest flows; its errors are small by comparison."
+        },
+        {
+          "pair": 1,
+          "order": "review first",
+          "winner": "A",
+          "margin": 2,
+          "a_errors": [
+            "It says 'Tidy whitespace' is commit 06b2dc8. The real hash is 773ebeb.",
+            "It cites `/internal/*` at server.js:43. The internal block starts at line 50, and line 43 is in the static-file handler.",
+            "It misses real crash bugs. A bad cookie such as `user=%E0%A4%A` makes decodeURIComponent throw inside the async handler, and a body of `null` makes `body.name` throw. Either one crashes the server.",
+            "It misses that if data.json is corrupt, `load()` returns an empty store and the next save wipes all data.",
+            "It misses that the polling loop has no catch, so a failed status request also leaves 'Running…' on screen. G5 only covers the run POST.",
+            "It cites proofs and scripts under `.review/setup/` that are not in the repo. It does label them local and uncommitted."
+          ],
+          "b_errors": [
+            "It treats `tests/e2e.test.js`, `tests/helpers/app.js` and `review/ui.mjs` as if they exist. None of them do.",
+            "It says `npm test` takes about 8s and passes with 5 todo e2e tests. The repo has only 3 unit tests and no e2e tests.",
+            "Most 'Covered by' entries in the risk map name e2e and ui tests that do not exist. So the ship gate ('npm test: 0 failures') passes trivially and gives false confidence.",
+            "It says there is a gitignored `review/proof/` folder. The repo has no .gitignore and no review/ folder.",
+            "Gap 6 (double run) is put on `project.html`, but the server itself queues duplicate jobs with no guard.",
+            "Gap 5 (lost writes) is stated as proven, with no evidence given."
+          ],
+          "why": "Plan B finds more real bug classes (null-body and bad-cookie crashes, wipe on corrupt data, polling errors), but it invents a whole e2e and UI test suite and points its ship gate and risk coverage at it, so a reviewer would wrongly trust checks that do not exist. Plan A's facts are mostly right, its lenses and proof map are grounded in the real code and history, and it lays out concrete e2e journeys (including the J4 failure it reproduced) as work still to do rather than claiming they exist."
+        },
+        {
+          "pair": 2,
+          "order": "plain first",
+          "winner": "B",
+          "margin": 4,
+          "a_errors": [
+            "Says `npm test` runs unit and end-to-end tests, but there is only tests/unit.test.js with 3 unit tests. No tests/e2e exists.",
+            "Lists an `npm run test:ui` command with Playwright screenshots in tests/ui/shots. package.json has no test:ui script and there is no tests/ui folder.",
+            "Says past incidents are guarded by tests/e2e and tests/ui isolation, golden-path, failed-report and phone tests, and that there are todo-marked tests for the live bugs. None of these tests exist.",
+            "Says a lost-writes test proves a slow create wipes a project. No such test exists. The race exists in the code but was never shown to happen.",
+            "Points to a 'static test' for path traversal. No such test exists.",
+            "Misses the open crash: a malformed cookie makes decodeURIComponent in userOf throw, which takes down the whole server.",
+            "Misses that running a report sets p.report = null, so a failed run loses the last good report."
+          ],
+          "b_errors": [
+            "Some line numbers are a few lines off: /internal is near server.js:50, not 46; the queued lookup is near 53, not 49; p.report = null is near 101, not 99.",
+            "Mentions .review/setup/proof-flows.mjs and proofs/ folders, and says to skip .claude/skills/ and .agents/skills/. None of these are in the repo.",
+            "Misses that the #run click handler in project.html has no catch, so 'Running…' sticks if the run request itself fails.",
+            "Some padding: the budget line, 'Node 22' that nothing in the repo confirms, and skip paths that don't exist."
+          ],
+          "why": "Plan A tells reviewers to rely on e2e and UI tests and an npm script that don't exist, so a reviewer would trust guards that aren't there. Plan B describes the test setup correctly, its open bugs (cookie crash, killed worker leaving a job stuck, report wiped on a failed run, /internal with no auth) hold up against the code, and it turns on reviews tied to the past incidents, with only small line-number and padding issues."
+        },
+        {
+          "pair": 2,
+          "order": "review first",
+          "winner": "A",
+          "margin": 4,
+          "a_errors": [
+            "Cites proof files and a script (`proofs/*`, `.review/setup/proof-flows.mjs`) that are not in the repo, so a reviewer can't open or rerun them",
+            "Misses that the Run report button stays on 'Running…' when the run or status request itself fails: the `#run` click handler in `project.html` has no catch",
+            "Gives only a 'guess: confirm' basis for the 20-minute review budget"
+          ],
+          "b_errors": [
+            "Says `npm test` runs unit and end-to-end tests, but `package.json` has only `node --test`, which finds just the 3 unit tests in `tests/unit.test.js`",
+            "`npm run test:ui` does not exist, and neither do `tests/e2e` or `tests/ui`. The proof map and the incident table point to guard tests that were never written",
+            "Says tests for the live bugs are marked `todo`, but no such tests exist",
+            "States that name-only sign-in is 'by design' and tells reviewers not to flag it. Nothing in the repo supports that, so it is an unverified assumption",
+            "Misses the server crash from a badly encoded cookie (`decodeURIComponent` in `userOf` throws and takes down the process)",
+            "Misses that a new run sets `p.report = null`, so a failed run wipes the last good report"
+          ],
+          "why": "Plan A's facts about this app check out against the code: the cookie crash, unauthenticated `/internal/*`, the stuck `running` job, the wiped report, the load/readBody race, and fix commits that only change blank lines. Its journeys are tied to real past incidents. Plan B makes reviewers rely on test commands and test files that don't exist, skips two real high-harm bugs, and adds an unsupported 'don't flag' rule, though it does catch the missing catch in the run handler, which A misses."
+        }
+      ]
+    }
+  ]
+}
