@@ -1,0 +1,4 @@
+{
+  "id": "delete",
+  "intent": "Users can delete one of their projects from its page. It disappears from their list along with its report."
+}

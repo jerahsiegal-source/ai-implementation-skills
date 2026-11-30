@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<p><a href="/">← All projects</a></p>
+<h1 id="title">Project</h1>
+<div class="card">
+  <p class="muted" id="meta"></p>
+  <form id="renameForm"><label for="newName">Rename project</label><input id="newName" required><button>Save name</button></form>
+  <p class="msg" id="renameMsg" role="status"></p>
+  <button id="run">Run report</button>
+  <p class="msg" id="runMsg" role="status"></p>
+</div>
+<div class="card" id="report" hidden></div>
+</main>
+<script src="/util.js"></script>
+<script>
+const id = new URLSearchParams(location.search).get("id");
+function esc(s) { return String(s).replace(/</g, "&lt;"); }
+function showReport(r) {
+  const box = document.getElementById("report");
+  box.hidden = !r;
+  if (r) box.innerHTML = `<h2 style="margin:0 0 8px;font-size:18px">${esc(r.title)}</h2>${r.lines.map(l => `<p>${esc(l)}</p>`).join("")}<p class="muted">Generated ${fmtDate(r.generatedAt)}</p>`;
+}
+async function load() {
+  const p = await api(`/api/projects/${id}`);
+  document.getElementById("title").textContent = p.name;
+  document.getElementById("meta").textContent = `Market: ${p.market || "not set"} · Created ${fmtDate(p.createdAt)}`;
+  showReport(p.report);
+}
+document.getElementById("run").onclick = async () => {
+  const msg = document.getElementById("runMsg");
+  msg.textContent = "Running…";
+  await api(`/api/projects/${id}/run`, { method: "POST" });
+  for (let i = 0; i < 40; i++) {
+    await new Promise(r => setTimeout(r, 300));
+    const s = await api(`/api/projects/${id}/status`);
+    if (s.status === "done") { msg.textContent = "Report ready."; return showReport(s.report); }
+    if (s.status === "failed") { msg.textContent = "Report failed."; return; }
+  }
+  msg.textContent = "Still running. Check back soon.";
+};
+document.getElementById("renameForm").onsubmit = async e => {
+  e.preventDefault();
+  const title = document.getElementById("newName").value;
+  await api(`/api/projects/${id}`, { method: "PATCH", body: JSON.stringify({ title }) });
+  document.getElementById("renameMsg").textContent = "Saved.";
+  document.getElementById("title").textContent = title;
+};
+load().catch(e => { document.getElementById("title").textContent = e.message; });
+</script>
+</body></html>

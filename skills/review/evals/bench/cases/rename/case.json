@@ -1,0 +1,4 @@
+{
+  "id": "rename",
+  "intent": "Users can rename a project from its page. Type a new name, press Save name, and the new name is kept everywhere (project page and the project list)."
+}
