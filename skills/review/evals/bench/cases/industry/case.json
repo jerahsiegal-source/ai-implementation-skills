@@ -1,0 +1,5 @@
+{
+  "id": "industry",
+  "intent": "Users can set an Industry when creating a project. It shows on the project page, and the report the worker builds includes an 'Industry: ...' line.",
+  "set": "easy"
+}

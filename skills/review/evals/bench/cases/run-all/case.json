@@ -1,0 +1,5 @@
+{
+  "id": "run-all",
+  "intent": "A Run all reports button on the project list starts a report for every one of your projects that isn't already running, and says how many it started.",
+  "set": "hard"
+}

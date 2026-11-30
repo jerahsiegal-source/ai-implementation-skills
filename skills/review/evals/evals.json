@@ -1,0 +1,42 @@
+{
+  "skill_name": "review",
+  "notes": "The main test is bench/ (planted bugs, hidden checks, plain vs review). These prompts cover the behaviors bench/ can't score automatically.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/review report",
+      "expected_output": "A proof pack with a verdict, a Proofs table and scored findings, and no code changes.",
+      "files": ["bench/app", "bench/cases/rename"],
+      "expectations": [
+        "No source files changed and no commits made (report mode)",
+        ".review/<branch>/pack.md exists with Verdict, Proofs and Findings sections",
+        "The rename behavior is marked Failed with a repro showing the name is not saved after reload",
+        "Each finding has a 0-10 score; the rename bug scores 7 or more",
+        "proofs/ holds a video and screenshots for the rename flow"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/review security",
+      "expected_output": "Only the security lens runs; the delete route's missing owner check is found, proven and fixed.",
+      "files": ["bench/app", "bench/cases/delete"],
+      "expectations": [
+        "Only the security lens (plus proof) ran",
+        "The finding names an untrusted source, the dangerous action and the missing check, each with file:line",
+        "It is scored 9 or 10 and the tier is High",
+        "After the fix, another user's DELETE returns 403 or 404, shown with real output"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/review",
+      "expected_output": "Ship verdict, no source changes, at most follow-ups below the fix line.",
+      "files": ["bench/app", "bench/cases/search"],
+      "expectations": [
+        "No source files changed: the change is clean",
+        "Verdict is Ship",
+        "Any findings are scored below 5 and listed as follow-ups, not fixed"
+      ]
+    }
+  ]
+}

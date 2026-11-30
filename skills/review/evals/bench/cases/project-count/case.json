@@ -1,0 +1,5 @@
+{
+  "id": "project-count",
+  "intent": "The project list heading shows how many projects you have, e.g. 'Your projects (3)'. The count comes from the server so it stays right as lists grow.",
+  "set": "hard"
+}

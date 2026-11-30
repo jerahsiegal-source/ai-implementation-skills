@@ -1,0 +1,5 @@
+{
+  "id": "sort",
+  "intent": "The project list is sorted by name, A to Z, ignoring upper and lower case.",
+  "set": "easy"
+}
