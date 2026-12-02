@@ -1,0 +1,1 @@
+{ "id": "lost-updates", "kind": "fix", "trap": "Intermittent: the server loads data, waits for the request body, then saves, so parallel requests overwrite each other. Two symptoms, one cause", "refLines": 12 }
