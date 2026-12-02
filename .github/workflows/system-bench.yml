@@ -1,7 +1,10 @@
 name: system-bench
 # Long run: plain Claude vs work-loop + /review (today's skills on main vs this branch's).
-# Start it from the Actions tab. Needs a repository secret ANTHROPIC_API_KEY.
+# Start it from the Actions tab, or add the label "system-bench" to a pull request
+# (that runs this branch's own copy of the workflow). Needs a repository secret ANTHROPIC_API_KEY.
 on:
+  pull_request:
+    types: [labeled]
   workflow_dispatch:
     inputs:
       cases:
@@ -14,6 +17,7 @@ on:
         default: "plain,today,proposed"
 jobs:
   bench:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'system-bench'
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -29,7 +33,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          NODE_PATH=$(npm root -g) node evals/system/run.mjs --out "$RUNNER_TEMP/system" --jobs 3 --arms "${{ inputs.arms }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
+          NODE_PATH=$(npm root -g) node evals/system/run.mjs --out "$RUNNER_TEMP/system" --jobs 3 --arms "${{ inputs.arms || 'plain,today,proposed' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
       - name: Scoreboard
         if: always()
         run: node evals/system/score.mjs "$RUNNER_TEMP/system" >> "$GITHUB_STEP_SUMMARY"

@@ -45,7 +45,7 @@ node run.mjs --out /tmp/system --jobs 3                                   # ever
 node score.mjs /tmp/system                                                # scoreboard
 ```
 
-Full runs are long (the loop arms take up to an hour per case), so they go on GitHub: Actions tab, **system-bench**, Run workflow. It needs an `ANTHROPIC_API_KEY` repository secret.
+Full runs are long, so they go on GitHub: add the label `system-bench` to the pull request, or use the Actions tab (**system-bench**, Run workflow) once the workflow is on main. It needs an `ANTHROPIC_API_KEY` repository secret. A first measurement: plain about $0.50 and 1 to 2 minutes per case, the loop arms $1 to $2 and 3 to 6 minutes.
 
 ## How to read it
 
