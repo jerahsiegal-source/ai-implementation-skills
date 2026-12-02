@@ -26,6 +26,8 @@ for s in "${SKILLS[@]}"; do
     s/^name: (work-loop|review)\s*$/name: $1-next\n/;
     s{(?<![\w./-])([/\$])(work-loop|review)\b(?!-next|/)}{$1$2-next}g;
     s{((?:\.\./)+)(work-loop|review)/}{$1$2-next/}g;
+    s/^(\s*display_name: "[^"]*)"/$1 (next)"/;
+    s/^(\s*allow_implicit_invocation:) true/$1 false/;
     s/^description: /description: TEST COPY of the next version. Use only when the user types the -next command. /;'
   for t in "${TARGETS[@]}"; do
     mkdir -p "$t"; rm -rf "${t:?}/$s-next"; cp -R "$d" "$t/$s-next"; echo "ok    $t/$s-next"

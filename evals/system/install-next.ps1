@@ -33,6 +33,8 @@ foreach ($s in $Skills) {
     $text = [regex]::Replace($text, '(?m)^name: (work-loop|review)\s*$', 'name: $1-next')
     $text = [regex]::Replace($text, '(?<![\w./-])([/$])(work-loop|review)\b(?!-next|/)', '$1$2-next')
     $text = [regex]::Replace($text, '((?:\.\./)+)(work-loop|review)/', '$1$2-next/')
+    $text = [regex]::Replace($text, '(?m)^(\s*display_name: "[^"]*)"', '$1 (next)"')
+    $text = [regex]::Replace($text, '(?m)^(\s*allow_implicit_invocation:) true', '$1 false')
     $text = [regex]::Replace($text, '(?m)^description: ', 'description: TEST COPY of the next version. Use only when the user types the -next command. ')
     [IO.File]::WriteAllText($_.FullName, $text)
   }
