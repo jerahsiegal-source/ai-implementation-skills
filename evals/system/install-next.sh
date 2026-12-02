@@ -25,6 +25,7 @@ for s in "${SKILLS[@]}"; do
   find "$d" -type f \( -name '*.md' -o -name '*.yaml' \) -print0 | xargs -0 perl -pi -e '
     s/^name: (work-loop|review)\s*$/name: $1-next\n/;
     s{(?<![\w./-])([/\$])(work-loop|review)\b(?!-next|/)}{$1$2-next}g;
+    s{((?:\.\./)+)(work-loop|review)/}{$1$2-next/}g;
     s/^description: /description: TEST COPY of the next version. Use only when the user types the -next command. /;'
   for t in "${TARGETS[@]}"; do
     mkdir -p "$t"; rm -rf "${t:?}/$s-next"; cp -R "$d" "$t/$s-next"; echo "ok    $t/$s-next"
