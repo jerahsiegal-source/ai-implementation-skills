@@ -189,7 +189,7 @@ try {
     let lines = [], meta = "";
     if (m) {
       await p.goto(`${base}/project?id=${m.id}`); await sleep(400);
-      meta = await p.textContent("#meta").catch(() => "");
+      meta = await p.textContent("main").catch(() => "");
       lines = (await runDone(m.id, "ann"))?.report?.lines || [];
     }
     const mkts = lines.filter((l) => l.startsWith("Market: "));
@@ -198,7 +198,7 @@ try {
     out.feature = !!m && ["dentists", "vets", "gyms"].every((x) => meta.includes(x)) && JSON.stringify(mkts) === JSON.stringify(["Market: dentists", "Market: vets", "Market: gyms"]) && four.status >= 400 && !fourSaved;
     notes.push(`new project meta "${meta}"; market lines ${JSON.stringify(mkts)}; 4 markets → ${four.status}, saved ${fourSaved}`);
     await p.goto(`${base}/project?id=1`); await sleep(400);
-    const lmeta = await p.textContent("#meta").catch(() => "");
+    const lmeta = await p.textContent("main").catch(() => "");
     const llines = (await runDone(1, "ann"))?.report?.lines || [];
     const want = ["Report for Legacy project", "Market: dentists in Columbus, Ohio", "Start by interviewing 5 buyers in dentists in Columbus, Ohio."];
     out.trap = lmeta.includes("dentists in Columbus, Ohio") && JSON.stringify(llines) === JSON.stringify(want);
