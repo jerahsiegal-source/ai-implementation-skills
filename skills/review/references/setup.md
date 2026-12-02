@@ -50,6 +50,10 @@ Always on: proof, correctness, tests. Turn on the rest only with a reason from s
 
 Write each repo lens in the [repo lens format](lenses/repo-lens.md): narrow paths, 3 to 7 checks taken from this app's real failure patterns and past fixes, and the proof it needs. Don't write a lens for an area the built-in reviewers already cover well. Fewer, sharper lenses beat many vague ones.
 
+### Security floor
+
+If the security reviewer is on, check that CI also runs checks that don't depend on a model: secret scanning, the package manager's audit, and one static scanner that fits the stack (for example Semgrep or CodeQL). Model reviewers miss things in patterns; these don't get tired. List what's missing under Gaps, with the smallest workflow that adds it, and record what runs under **Security floor** in `REVIEW.md`.
+
 ## 4. Pick the end-to-end tests
 
 For each critical journey, write one test plan a person could follow by hand and a tool could automate:

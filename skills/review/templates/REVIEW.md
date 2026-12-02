@@ -20,6 +20,9 @@ budget: <e.g. $2 of paid API calls per review, 30 minutes>
 | <ui path/> | flow lens, desktop + phone, video |
 | <auth or billing path/> | security lens; tier High (owner looks) |
 
+## Security floor (CI)
+- <secret scanning, dependency audit, static scanner: what runs and where, or "none yet">
+
 ## Lenses
 <!-- Optional repo-specific reviewers. Format: skills/review/references/lenses/repo-lens.md -->
 

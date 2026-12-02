@@ -9,7 +9,7 @@ You only look once it says **Ship** and hands you the proof.
 1. **Scope:** finds the change, its intent (`INTENT.md`, PR text, your words) and the repo's `REVIEW.md`.
 2. **Risk map:** picks reviewers by what changed. High tier for auth, billing, deleting data or security findings.
 3. **Proof run:** one agent drives the real app (local or staging) and captures each changed behavior: Proven, Failed or Not run.
-4. **Reviewers in parallel:** correctness, tests, security, flow, plus any the repo defines. Each is a fresh subagent.
+4. **Reviewers in parallel:** correctness, tests, security, flow, intent (when there is an INTENT.md), structure, plus any the repo defines, each only when the change calls for it. Each is a fresh subagent.
 5. **Disprove and score:** duplicates merge, a skeptic tries to kill each finding, and each gets one 0–10 score. No proof means 4 at most.
 6. **Fix:** one fixer, highest score first, each fix proven with its repro and a test.
 7. **Re-check:** only open findings and new code. 3 rounds, 5 for High tier.
@@ -19,7 +19,7 @@ You only look once it says **Ship** and hands you the proof.
 
 ```
 /review                 everything that fits the change, then fix
-/review security        one reviewer only (also: correctness, tests, flow, proof, or a repo lens)
+/review security        one reviewer only (also: correctness, tests, flow, proof, intent, structure, or a repo lens)
 /review report          find and score, change nothing
 /review setup           study the app, then write its REVIEW.md: reviewers to turn on and end-to-end tests to build
 ```

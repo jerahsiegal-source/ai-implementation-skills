@@ -14,8 +14,9 @@ Works the same in Claude Code and Codex. Best started under the tool's native `/
 - **The brief is the contract.** Re-read `INTENT.md` at the start of every iteration. Work only toward its Done items. Respect Never and Stop-and-ask absolutely. Everything under "Yours to decide" is yours: decide, log the decision in one line, move on.
 - **Evidence or it didn't happen.** An item passes only when its check ran in this session and the output is shown in the conversation (command output, screenshot, file path, numbers). The `/goal` evaluator and the reviewer see only what you show.
 - **Check like the owner would.** User-facing items are proven by driving the real app or product: start the flow, finish it, open the result, inspect its content. Unit tests alone never pass a user-facing item.
-- **No fake tests.** New tests must fail without the change and pass with it. Never weaken, skip or delete an existing test or check to get green. Never edit item or check text in `done.json`.
-- **Smallest change that meets the intent.** Build on existing patterns; no parallel paths, no drive-by refactors. Out-of-scope findings go to the found-not-fixed list.
+- **Tests that bite.** Every new test must fail without the change and pass with it, and you show both: run it against the base version of the changed source files and paste the failure, then paste the pass on the branch. A test that passes without the change doesn't count. Never weaken, skip or delete an existing test or check to get green. Never edit item or check text in `done.json`.
+- **Smallest change that meets the intent.** Build on existing patterns; no parallel paths, no drive-by refactors. Out-of-scope findings go to the found-not-fixed list. If an item's diff grows past twice the size you guessed at setup, write why in `progress.md` or cut it back before moving on.
+- **One owner.** You own the brief, the integration and every Done item, even when helpers investigate for you (Setup step 2).
 - **Visual items.** The look is decided before the loop (`DESIGN.md` or `/explore`); never choose between styles inside the loop. Build with the `design` skill's rules (or `visualize` for report pages). Every iteration that changes anything visual runs the design kit's [quality check](../design-kit/quality-check.md) as its check: the kit's automated scripts if present, desktop and phone screenshots, the list, and a critique. A visual item passes only when all of them pass with output shown in the conversation; otherwise fix and re-run (check, critique, fix), counting each round as an attempt. The regression check includes re-running these checks on pages already passed, so a later item can't break an earlier look.
 - **User flows.** If `INTENT.md` has a **Who uses it** section, or a Done item is about people completing a task, its check is a `flow-ux` walk-through of that task (happy path, mistakes, keyboard, phone) when that skill is installed. Run it in fix mode: the item passes only when no severity 4 or 3 finding is left, with the screenshots shown. Fixes follow `design`'s rules. Without `flow-ux`, drive the flow by hand and show the screenshots.
 - **Branch, small commits.** Work on a branch, never the default branch. One commit per passed item, so any layer can be rolled back alone. Pushing the branch is fine unless the brief says otherwise. Never deploy to production. Never delete data, branches or files others depend on.
@@ -23,15 +24,20 @@ Works the same in Claude Code and Codex. Best started under the tool's native `/
 ## 1. Setup (once)
 
 1. Read `INTENT.md` (path given by the user; default `./INTENT.md`). If there is none, or Outcome/Done/Never are missing, stop and suggest the `intent-brief` skill.
-2. Create a state folder next to the brief, `<brief-folder>/loop/`, holding:
+2. **Size up the work.** For each Done item, guess its size (files and lines) and log it. Then decide whether anything needs helpers (subagents):
+   - Work alone by default. Routine building, small fixes and tightly linked changes stay with you.
+   - Start read-only helpers only when separate investigation would clearly improve the result: mapping an unfamiliar codebase, testing several likely causes of a hard bug in parallel, or sketching a design choice two ways. Give each one narrow question. They report back and edit nothing.
+   - Build in parallel only when parts share no files and you have written the interface between them first. You merge and check their work.
+   - Log each helper and why in one line. Without subagents, do the same investigation yourself, one question at a time.
+3. Create a state folder next to the brief, `<brief-folder>/loop/`, holding:
    - `done.json`: one entry per Done item, copied word for word:
      `{"id": "D1", "item": "...", "check": "...", "kind": "user-facing|code|judgment|regression", "status": "pending", "attempts": 0, "evidence": ""}`
      Only `status` (`pending|pass|blocked`), `attempts` and `evidence` may change after setup.
    - `progress.md`: an append-only log, plus three running sections: **Decisions** (choice + one-line why), **Found, not fixed**, and **Blocked**.
-3. Pick the base branch and create a working branch. Record both in `progress.md`.
-4. **Baseline.** Run the project's existing test suite and checks, and record the results (what passes and what already fails). Define the regression check you will run after every item. If the full suite is too slow for every item, record which subset runs per item; the full suite runs at review and at finish.
-5. If a check needs something gated (paid API calls, production, owner credentials), plan around it now: fixtures, recorded outputs or a local environment. If there is no way around it, that item will stop at the gate.
-6. Print a short setup summary: the items, base and branch, the baseline, and planned gates.
+4. Pick the base branch and create a working branch. Record both in `progress.md`.
+5. **Baseline.** Run the project's existing test suite and checks, and record the results (what passes and what already fails). Define the regression check you will run after every item. If the full suite is too slow for every item, record which subset runs per item; the full suite runs at review and at finish.
+6. If a check needs something gated (paid API calls, production, owner credentials), plan around it now: fixtures, recorded outputs or a local environment. If there is no way around it, that item will stop at the gate.
+7. Print a short setup summary: the items and their size guesses, any helpers, base and branch, the baseline, and planned gates.
 
 ## 2. Build loop (repeat)
 
@@ -57,7 +63,11 @@ When every item passes, go to review.
 ## 3. Review (bounded)
 
 1. Run the full test suite and compare it with the baseline.
-2. Start a **fresh reviewer**: a new subagent in the same tool, given [the reviewer brief](references/reviewer-brief.md), `INTENT.md`, `done.json`, `progress.md` and the diff against base. For any **Who uses it** task, the reviewer walks that task fresh with `flow-ux` in review mode and reports findings by severity. For visual work, also give it the final screenshots and ask it to score "would a strong studio ship this" and to list anything that reads as AI-made, in visuals or wording. The worker never reviews its own work. If the `review` skill is installed, run `/review report` as well (or `$review report` in Codex): its proof run, lenses and skeptic go to the reviewer as extra evidence, and its findings at or above its fix line count as blocker (9–10) or should (5–8). If the tool cannot start a subagent, say so, do a clearly labelled self-review, and in the final report ask the owner to paste the handoff's cross-model review prompt into the other tool before merging.
+2. Get one independent review. The worker never reviews its own work, and the same question is never reviewed twice.
+   - **If the `review` skill is installed**, run `/review report` (`$review report` in Codex) and start no other reviewer. It reads `INTENT.md` and `loop/`, runs its intent lens (this skill's [reviewer brief](references/reviewer-brief.md)) beside its other lenses, starts its proof from your `done.json` evidence instead of redoing it, and records every finding in its ledger. Its findings at or above its fix line count as blocker (9–10) or should (5–8).
+   - **Otherwise**, start a fresh reviewer: a new subagent given the reviewer brief, `INTENT.md`, `done.json`, `progress.md` and the diff against base.
+   - For any **Who uses it** task, the review walks that task fresh with `flow-ux` in review mode and reports findings by severity. For visual work, it also gets the final screenshots and scores "would a strong studio ship this", listing anything that reads as AI-made, in visuals or wording.
+   - If the tool cannot start a subagent, say so, do a clearly labelled self-review, and in the final report ask the owner to run the handoff's cross-model check before merging.
 3. For each finding, record in `progress.md`: **fixed** (with evidence), **disagree** (with evidence), or **declined** (a nit, becomes a follow-up). Re-run the affected checks after any fix.
 4. Run another round only while a blocker or should-fix is open. At most **3 rounds**; 5 only for security, auth, permissions or data loss. Stop early when only nits remain.
 5. A finding still disputed after two exchanges goes to the owner in the handoff, with both sides in 2–3 lines. Do not agree just to end the loop.
@@ -74,7 +84,7 @@ When every item passes, go to review.
    - **Decisions made:** each with a one-line why.
    - **Found, not fixed:** follow-ups and declined nits.
    - **Disputes for the owner** (if any).
-   - **Cross-model review prompt:** ready to paste into the other tool (Claude Code ↔ Codex). It points to the branch, the brief and this file, and asks for review using the reviewer brief.
+   - **Cross-model check:** a prompt ready to paste into the other tool (Claude Code ↔ Codex), using the `review` skill's [missed-only format](../review/references/cross-model.md) when it is installed. It points to the branch, the brief, this file and the review ledger, and asks only for what the first model missed. Mark it **run before merging** when the work touched auth, payments, deleting data or personal data, or had any security finding; otherwise optional.
    - **Staging test checklist:** the user-facing checks for the owner to repeat by hand.
 4. If the `visualize` skill is installed, offer to turn `handoff.md` into a visual page.
 5. Print the final report in the conversation: items passing with evidence pointers, anything not done, and the path to `handoff.md`.

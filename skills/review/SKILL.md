@@ -17,7 +17,7 @@ Lint, type checks and the existing test suite are assumed to run in CI. Run them
 - `/review setup`: study the app and write its `REVIEW.md`: how to run it, which reviewers to turn on and why, and the end-to-end tests for its critical journeys. Follow [setup.md](references/setup.md) instead of the steps below.
 - `$review ...` in Codex works the same.
 
-Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`, `tests`, `security`, `flow`, plus [repo lenses](references/lenses/repo-lens.md) defined in the repo's `REVIEW.md`.
+Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`, `tests`, `security`, `flow`, `intent`, `structure`, plus [repo lenses](references/lenses/repo-lens.md) defined in the repo's `REVIEW.md`.
 
 ## Ground rules
 
@@ -46,6 +46,8 @@ Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`,
 | Anything | proof, correctness, tests |
 | Auth, sessions, permissions, APIs, input handling, file or shell access, secrets, dependencies, data deletes, migrations | + security |
 | Any screen, form, page or copy a user sees | + flow |
+| An `INTENT.md` or work-loop `loop/` folder exists | + intent |
+| New files, modules, routes or shared helpers, or more than about 50 changed lines | + structure |
 | Paths a repo lens names | + that repo lens |
 
 3. Set the **risk tier**. **High:** auth, billing, deleting data, migrations, any security finding scored 5+, or paths `REVIEW.md` marks `owner`. High raises the round cap to 5 and always ends with the owner's eyes on the pack. Otherwise **Normal**.
@@ -54,6 +56,8 @@ Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`,
 ## 3. Proof run (one agent, first)
 
 Run the [proof lens](references/lenses/proof.md) before the other reviewers. It drives the real app, so it runs alone to avoid two agents fighting over one browser, server or database.
+
+**After work-loop:** if `loop/done.json` exists, start from its evidence instead of proving everything again. A behavior is Proven from it when its evidence was captured by a tool and the code it covers hasn't changed since. Run the rest, and anything a later fix touched.
 
 It writes `proofs/results.md`: each changed behavior marked **Proven**, **Failed** (with the repro), or **Not run** (with the reason), linking its screenshots, video and logs. Every Failed behavior becomes a finding. Every Not run behavior blocks a Ship verdict until it is proven or the owner accepts it.
 
@@ -81,7 +85,7 @@ Or `No findings.` Reviewers report only what they can point to.
 1. **Dedupe:** findings with the same root cause become one, keeping the best evidence and the highest lens score.
 2. **Disprove:** for every finding scored 5 or more, start a [skeptic](references/skeptic.md) subagent, all in parallel. It tries to kill the finding, and returns REAL or NOT REAL with the deciding file:line, plus a final score.
 3. **Score:** the orchestrator sets the final score with the scoring guide, using the skeptic's evidence. NOT REAL becomes 0.
-4. **Ledger:** give each finding a stable id in `ledger.json` (`id, round, lens, title, where, score, status, evidence, reason`). Status is `open`, `fixed`, `declined`, `follow-up` or `disproved`. A later finding with the same root cause as a closed one is matched to it, not re-opened, unless new code brought it back.
+4. **Ledger:** give each finding a stable id in `ledger.json` (`id, stage, round, lens, title, where, score, status, evidence, reason`). `stage` is `review` here; findings added later by the [cross-model check](references/cross-model.md) or by the owner get `cross-model` or `owner`, so it's clear which stage catches what. Status is `open`, `fixed`, `declined`, `follow-up` or `disproved`. A later finding with the same root cause as a closed one is matched to it, not re-opened, unless new code brought it back.
 
 ## 6. Fix (one fixer, in order)
 
@@ -113,7 +117,7 @@ Write `.review/<branch>/pack.md` using [the pack format](references/proof-pack.m
 - **Findings:** each with score, lens and status: fixed (with proof), declined (why), follow-up.
 - **Rounds and cost.**
 
-If `visualize` is installed, offer to turn the pack into a page. If a PR is open and the user asked to update it, put a short **Review** section in the PR description: verdict, rounds, the score table, and how it was proven. Never post screenshots that might show secrets or real customer data.
+On High tier, end the pack with the [cross-model check](references/cross-model.md) prompt and list it under Needs you. If `visualize` is installed, offer to turn the pack into a page. If a PR is open and the user asked to update it, put a short **Review** section in the PR description: verdict, rounds, the score table, and how it was proven. Never post screenshots that might show secrets or real customer data.
 
 ## Before you reply
 

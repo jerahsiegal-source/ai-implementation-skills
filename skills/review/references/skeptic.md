@@ -14,6 +14,8 @@ You get: the finding, the intent of the change, the diff command, `proofs/result
 
 Default to NOT REAL when you cannot show all five. Do not invent a defense to kill a real finding either: that is the same mistake pointed the other way.
 
+**Security findings flip the default.** Missing a real hole costs far more than a false alarm. A security finding is NOT REAL only when you show, with file:line, that it is absent, not caused here, unreachable, or stopped by a defense you read. If you can't settle it either way, answer REAL with `unsettled: <what you couldn't confirm>`; it keeps a score of at least 5 and goes to the owner under Needs you.
+
 ## Reply
 
 ```

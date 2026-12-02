@@ -4,12 +4,12 @@ Give it an `INTENT.md` and it will work, check, self-review, and fix until **eve
 
 ## How it works
 
-1. **Setup:** turns each Done item into a tracked check (`loop/done.json`), creates a branch, and records a test baseline.
+1. **Setup:** sizes up the work (and starts read-only helpers only when the task really needs them), turns each Done item into a tracked check (`loop/done.json`), creates a branch, and records a test baseline.
 2. **Build loop:** one item at a time. Make the change, run the item's check, run the regression check, then commit. After 2 failed attempts on an item, it marks the item blocked and moves on.
-3. **Review:** a fresh reviewer subagent checks the work against the intent using [the reviewer brief](references/reviewer-brief.md). The worker never reviews its own work. At most 3 rounds.
-4. **Finish:** writes `loop/handoff.md` with the evidence, the decisions it made, follow-ups, a prompt for a cross-model review, and a checklist for testing by hand.
+3. **Review:** one independent review. With the [review](../review) skill installed, that's `/review report`, which includes the intent check; otherwise a fresh reviewer with [the reviewer brief](references/reviewer-brief.md). The worker never reviews its own work. At most 3 rounds.
+4. **Finish:** writes `loop/handoff.md` with the evidence, the decisions it made, follow-ups, a cross-model check that asks only for what was missed, and a checklist for testing by hand.
 
-Ground rules: evidence or it didn't happen, check things the way the owner would by hand, no fake or weakened tests, never deploy to production.
+Ground rules: evidence or it didn't happen, check things the way the owner would by hand, new tests shown failing without the change, the smallest change that works, never deploy to production.
 
 ## Use it
 
