@@ -2,7 +2,7 @@
 
 Did the change deliver all of what the owner asked for, proven, and no more? Review only. Turn on when the repo has an `INTENT.md`, a work-loop `loop/` folder, or a PR description that states the goal.
 
-Use work-loop's [reviewer brief](../../../work-loop/references/reviewer-brief.md) checks 1, 2, 3, 6 and 7 when it is installed: intent fit, done-list integrity, real evidence, limits and scope. In short:
+Use work-loop's [reviewer brief](../../../work-loop/references/reviewer-brief.md) checks 1, 2, 3, 7 and 8 when it is installed: intent fit, done-list integrity, real evidence, limits and scope. In short:
 
 1. **Intent fit:** every Done item (or every part of the stated goal) is delivered in the spirit of its Why. Missing or half-done parts are findings.
 2. **Done list integrity:** `loop/done.json` items and checks match `INTENT.md` word for word. Dropped, softened or reworded items are 7+.

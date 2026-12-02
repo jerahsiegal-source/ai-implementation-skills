@@ -21,6 +21,7 @@ You only look once it says **Ship** and hands you the proof.
 /review                 everything that fits the change, then fix
 /review security        one reviewer only (also: correctness, tests, flow, proof, intent, structure, or a repo lens)
 /review report          find and score, change nothing
+/review compare         merge independent reviews from two or more models into one verdict
 /review setup           study the app, then write its REVIEW.md: reviewers to turn on and end-to-end tests to build
 ```
 
@@ -33,7 +34,7 @@ Run `/review setup` once in each repo. It reads the code and git history, runs t
 ## Works with
 
 - **intent-brief:** its `INTENT.md` is what the review proves.
-- **work-loop:** calls `/review report` at its review step.
+- **work-loop:** builds and checks on its own. Run `/review` after it as the final check before merging, on one model or several (`/review report` in each, then `/review compare`).
 - **flow-ux:** runs the flow reviewer when installed.
 - **visualize:** turns the proof pack into a page.
 

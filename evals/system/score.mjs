@@ -38,6 +38,9 @@ const board = arms.map((arm) => {
     cost: +rs.reduce((s, r) => s + (r.cost || 0), 0).toFixed(2),
     minutes: Math.round(rs.reduce((s, r) => s + (r.secs || 0), 0) / 60),
     findingsByStage: byStage,
+    // loop+review: how often the loop alone was already merge-ready, and what the final review fixed.
+    loopRightFirst: rs.some((r) => r.loopLeft) || arm === "loop+review" ? `${rs.filter((r) => (r.loopLeft || []).length === 0).length}/${rs.length}` : null,
+    finalReviewCaught: rs.reduce((s, r) => s + (r.finalReviewCaught || []).length, 0),
   };
 });
 writeFileSync(join(out, "scoreboard.json"), JSON.stringify({ board, rows: rows.map(({ reply, helperList, ...r }) => r) }, null, 2));
@@ -53,6 +56,8 @@ console.log(line(Array(8).fill("---")));
 for (const r of rows.sort((a, b) => a.case.localeCompare(b.case) || a.arm.localeCompare(b.arm))) {
   console.log(line([r.case, r.arm, escapes(r).join(", ") || "none", String(r.testsBite), `${r.sourceLines} (${r.refLines})`, r.helpers, "$" + (r.cost || 0).toFixed(2), Math.round(r.secs / 60)]));
 }
+const lr = board.find((b) => b.loopRightFirst);
+if (lr) console.log(`\n**Loop right the first time:** ${lr.loopRightFirst} runs had nothing for the final review to catch. The final review fixed ${lr.finalReviewCaught} problem(s) the loop left.`);
 if (board.some((b) => Object.keys(b.findingsByStage).length)) {
   console.log("\n## Review findings by stage\n");
   for (const b of board) if (Object.keys(b.findingsByStage).length) console.log(`- **${b.arm}:** ` + Object.entries(b.findingsByStage).map(([k, v]) => `${k} ${v.found} found, ${v.fixed} fixed`).join("; "));

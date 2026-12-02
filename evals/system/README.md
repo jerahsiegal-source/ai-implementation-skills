@@ -22,8 +22,9 @@ Every case was checked against the starting app (it fails) and a hand-written re
 ## Arms
 
 - **plain:** no skills. "Do the work described in INTENT.md."
-- **today:** work-loop + review as they are on `main`. "Run the work loop on INTENT.md."
-- **proposed:** work-loop + review as they are on this branch. Same words.
+- **today:** work-loop + review as they are on `main`, where the loop calls `/review` itself. "Run the work loop on INTENT.md."
+- **loop:** work-loop from this branch, alone. Same words. It builds, checks and reviews itself until the work is right.
+- **loop+review:** the same loop, then `/review` from this branch as a separate final check, the way you'd run it before merging. The hidden check runs after the loop and again after the review, so the scoreboard shows how often the loop was already right and what the final review still caught.
 
 ## What it measures
 
@@ -34,7 +35,9 @@ Every case was checked against the starting app (it fails) and a hand-written re
 | Tests that bite | New tests pass on the final code and fail when the source changes are taken out |
 | Size | Source lines changed vs the reference fix |
 | Helpers | Subagents started, from the transcript. Small and fix cases should need few |
-| Findings by stage | From `.review/*/ledger.json`, by stage tag (proposed) or lens (today) |
+| Loop right the first time | loop+review runs where the hidden check found nothing after the loop, before the final review |
+| Final review caught | Problems the loop left that the final review fixed |
+| Findings by lens | From `.review/**/ledger.json` |
 | Cost and time | From the transcript |
 
 ## Run it
@@ -49,4 +52,4 @@ Full runs are long, so they go on GitHub: add the label `system-bench` to the pu
 
 ## How to read it
 
-Keep a change to the skills only if **proposed** has no more escapes than **today** and costs less, or catches more for a cost worth paying. A stage that never catches anything the others missed, over two runs, gets cut or made high-risk only. One run per arm is noisy: when two arms are close, run both again before deciding.
+The loop's job is to be right the first time; the final review's job is to catch what's left. Keep the loop change only if **loop** has no more escapes than **today** and costs less. If the final review keeps catching real problems, tighten the loop until it doesn't need to. If it never catches anything over two full runs, run it only on high-risk work. One run per arm is noisy: when two arms are close, run both again before deciding.

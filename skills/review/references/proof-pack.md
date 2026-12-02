@@ -1,6 +1,6 @@
 # Proof pack format
 
-`.review/<branch>/pack.md`. Short lines, answer first. The owner should know in 5 seconds whether to look further.
+`.review/<branch>/<model>/pack.md`. Short lines, answer first. The owner should know in 5 seconds whether to look further.
 
 ```markdown
 # Review: <branch or PR title>

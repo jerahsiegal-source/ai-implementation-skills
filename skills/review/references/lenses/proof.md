@@ -33,7 +33,7 @@ For each behavior capture:
 - **Server and worker logs** for the run, trimmed to the lines that matter.
 - **The data:** confirm the result really landed. After "Saved", reload and see it. After a job, open the output and check the new field is there with the right value. A success message alone is not proof.
 
-Save everything to `.review/<branch>/proofs/`. Record each command and its real output in `proofs/log.md` as you go: paste output from the tool, never retype it.
+Save everything to `.review/<branch>/<model>/proofs/`. Record each command and its real output in `proofs/log.md` as you go: paste output from the tool, never retype it.
 
 Look at every screenshot before you call it proof. A screenshot of an error page is not a pass.
 

@@ -4,7 +4,7 @@
 // Use it from a small script the reviewer writes for each behavior:
 //
 //   import { proof } from "<skill>/scripts/proof.mjs";
-//   await proof("rename-saves", { out: ".review/feature-x/proofs", base: "http://localhost:5123" }, async ({ page, shot, step }) => {
+//   await proof("rename-saves", { out: ".review/feature-x/claude-code/proofs", base: "http://localhost:5123" }, async ({ page, shot, step }) => {
 //     await page.goto("/project?id=1");
 //     await step("type a new name", () => page.fill("#newName", "New name"));
 //     await step("save", () => page.click("text=Save name"));

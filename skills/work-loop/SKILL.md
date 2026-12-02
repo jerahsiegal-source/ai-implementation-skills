@@ -63,11 +63,9 @@ When every item passes, go to review.
 ## 3. Review (bounded)
 
 1. Run the full test suite and compare it with the baseline.
-2. Get one independent review. The worker never reviews its own work, and the same question is never reviewed twice.
-   - **If the `review` skill is installed**, run `/review report` (`$review report` in Codex) and start no other reviewer. It reads `INTENT.md` and `loop/`, runs its intent lens (this skill's [reviewer brief](references/reviewer-brief.md)) beside its other lenses, starts its proof from your `done.json` evidence instead of redoing it, and records every finding in its ledger. Its findings at or above its fix line count as blocker (9–10) or should (5–8).
-   - **Otherwise**, start a fresh reviewer: a new subagent given the reviewer brief, `INTENT.md`, `done.json`, `progress.md` and the diff against base.
+2. Start a **fresh reviewer**: a new subagent given [the reviewer brief](references/reviewer-brief.md), `INTENT.md`, `done.json`, `progress.md` and the diff against base. The worker never reviews its own work. This review is part of the loop: its job is to send the work back until it is right, so the owner gets a working result without having to step in. Don't call the `review` skill from inside the loop; that is the owner's separate final check after handoff.
    - For any **Who uses it** task, the review walks that task fresh with `flow-ux` in review mode and reports findings by severity. For visual work, it also gets the final screenshots and scores "would a strong studio ship this", listing anything that reads as AI-made, in visuals or wording.
-   - If the tool cannot start a subagent, say so, do a clearly labelled self-review, and in the final report ask the owner to run the handoff's cross-model check before merging.
+   - If the tool cannot start a subagent, say so, do a clearly labelled self-review, and in the final report ask the owner to run the final check before merging.
 3. For each finding, record in `progress.md`: **fixed** (with evidence), **disagree** (with evidence), or **declined** (a nit, becomes a follow-up). Re-run the affected checks after any fix.
 4. Run another round only while a blocker or should-fix is open. At most **3 rounds**; 5 only for security, auth, permissions or data loss. Stop early when only nits remain.
 5. A finding still disputed after two exchanges goes to the owner in the handoff, with both sides in 2–3 lines. Do not agree just to end the loop.
@@ -84,7 +82,7 @@ When every item passes, go to review.
    - **Decisions made:** each with a one-line why.
    - **Found, not fixed:** follow-ups and declined nits.
    - **Disputes for the owner** (if any).
-   - **Cross-model check:** a prompt ready to paste into the other tool (Claude Code ↔ Codex), using the `review` skill's [missed-only format](../review/references/cross-model.md) when it is installed. It points to the branch, the brief, this file and the review ledger, and asks only for what the first model missed. Mark it **run before merging** when the work touched auth, payments, deleting data or personal data, or had any security finding; otherwise optional.
+   - **Final check:** how to run the owner's independent review before merging: `/review` (or `$review` in Codex) on the branch, and for a cross-model check, `/review report` in each tool followed by `/review compare` (see the `review` skill). Without the `review` skill, a prompt ready to paste into the other tool that points to the branch, the brief and this file and asks for review using the reviewer brief. Mark it **recommended before merging** when the work touched auth, payments, deleting data or personal data, or had any security finding.
    - **Staging test checklist:** the user-facing checks for the owner to repeat by hand.
 4. If the `visualize` skill is installed, offer to turn `handoff.md` into a visual page.
 5. Print the final report in the conversation: items passing with evidence pointers, anything not done, and the path to `handoff.md`.

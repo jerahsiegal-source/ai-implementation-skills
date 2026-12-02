@@ -1,5 +1,5 @@
 name: system-bench
-# Long run: plain Claude vs work-loop + /review (today's skills on main vs this branch's).
+# Long run: plain Claude vs work-loop and /review, today (main) vs this branch.
 # Start it from the Actions tab, or add the label "system-bench" to a pull request
 # (that runs this branch's own copy of the workflow). Needs a repository secret ANTHROPIC_API_KEY.
 on:
@@ -14,7 +14,7 @@ on:
       arms:
         description: "Arms to run"
         required: false
-        default: "plain,today,proposed"
+        default: "plain,today,loop,loop+review"
 jobs:
   bench:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'system-bench'
@@ -33,7 +33,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          NODE_PATH=$(npm root -g) node evals/system/run.mjs --out "$RUNNER_TEMP/system" --jobs 3 --arms "${{ inputs.arms || 'plain,today,proposed' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
+          NODE_PATH=$(npm root -g) node evals/system/run.mjs --out "$RUNNER_TEMP/system" --jobs 3 --arms "${{ inputs.arms || 'plain,today,loop,loop+review' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
       - name: Scoreboard
         if: always()
         run: node evals/system/score.mjs "$RUNNER_TEMP/system" >> "$GITHUB_STEP_SUMMARY"
@@ -45,6 +45,6 @@ jobs:
             ${{ runner.temp }}/system/results.json
             ${{ runner.temp }}/system/scoreboard.json
             ${{ runner.temp }}/system/*/result.json
-            ${{ runner.temp }}/system/*/transcript.jsonl
+            ${{ runner.temp }}/system/*/transcript-*.jsonl
             ${{ runner.temp }}/system/*/repo/loop/**
             ${{ runner.temp }}/system/*/repo/.review/**

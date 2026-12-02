@@ -14,6 +14,7 @@ Lint, type checks and the existing test suite are assumed to run in CI. Run them
 - `/review` (default): proof run, every lens that fits the change, then fix and re-check until **Ship** or a stop.
 - `/review <lens>`: one lens only, for example `/review security`, `/review flow`, `/review tests`. Same scoring and fix loop.
 - `/review report` (or `/review <lens> report`): find and score, change nothing. Use it on someone else's PR, or when work-loop calls this skill.
+- `/review compare`: after `/review report` ran separately in two or more tools or models, merge their packs into one verdict. See [cross-model.md](references/cross-model.md).
 - `/review setup`: study the app and write its `REVIEW.md`: how to run it, which reviewers to turn on and why, and the end-to-end tests for its critical journeys. Follow [setup.md](references/setup.md) instead of the steps below.
 - `$review ...` in Codex works the same.
 
@@ -34,7 +35,7 @@ Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`,
 1. Find the change: the PR, branch or path the user named; otherwise the current branch against its base (`git merge-base HEAD origin/<default>`), plus uncommitted work.
 2. Find the **intent**: `INTENT.md`, the PR description, linked issue, commit messages, or the user's words. Write it in 1 to 2 sentences: what should a user be able to do now? If there is no intent anywhere, infer it from the diff and label it inferred.
 3. Read the repo's `REVIEW.md` (root, `.claude/`, `.agents/` or `docs/`), plus `CLAUDE.md` / `AGENTS.md`. If there is no `REVIEW.md`, work out how to run the app from the README and package files, note what you guessed, and offer at the end to run `/review setup`.
-4. Make a state folder `.review/<branch>/` (add `.review/` to `.git/info/exclude`, never commit it): `ledger.json`, `proofs/`, `pack.md`.
+4. Make a state folder `.review/<branch>/<model>/` (add `.review/` to `.git/info/exclude`, never commit it): `ledger.json`, `proofs/`, `pack.md`. One folder per model keeps reviews from different models independent.
 
 ## 2. Risk map
 
@@ -57,7 +58,7 @@ Lenses live in [references/lenses/](references/lenses/): `proof`, `correctness`,
 
 Run the [proof lens](references/lenses/proof.md) before the other reviewers. It drives the real app, so it runs alone to avoid two agents fighting over one browser, server or database.
 
-**After work-loop:** if `loop/done.json` exists, start from its evidence instead of proving everything again. A behavior is Proven from it when its evidence was captured by a tool and the code it covers hasn't changed since. Run the rest, and anything a later fix touched.
+This is an independent check, so prove each behavior again yourself, even when work-loop's `loop/done.json` already has evidence for it. Its evidence tells you where to look, not what to believe.
 
 It writes `proofs/results.md`: each changed behavior marked **Proven**, **Failed** (with the repro), or **Not run** (with the reason), linking its screenshots, video and logs. Every Failed behavior becomes a finding. Every Not run behavior blocks a Ship verdict until it is proven or the owner accepts it.
 
@@ -85,7 +86,7 @@ Or `No findings.` Reviewers report only what they can point to.
 1. **Dedupe:** findings with the same root cause become one, keeping the best evidence and the highest lens score.
 2. **Disprove:** for every finding scored 5 or more, start a [skeptic](references/skeptic.md) subagent, all in parallel. It tries to kill the finding, and returns REAL or NOT REAL with the deciding file:line, plus a final score.
 3. **Score:** the orchestrator sets the final score with the scoring guide, using the skeptic's evidence. NOT REAL becomes 0.
-4. **Ledger:** give each finding a stable id in `ledger.json` (`id, stage, round, lens, title, where, score, status, evidence, reason`). `stage` is `review` here; findings added later by the [cross-model check](references/cross-model.md) or by the owner get `cross-model` or `owner`, so it's clear which stage catches what. Status is `open`, `fixed`, `declined`, `follow-up` or `disproved`. A later finding with the same root cause as a closed one is matched to it, not re-opened, unless new code brought it back.
+4. **Ledger:** give each finding a stable id in `ledger.json` (`id, model, round, lens, title, where, score, status, evidence, reason`). `model` is the model and tool that found it (for example `claude-code/opus` or `codex/gpt`), so a [cross-model compare](references/cross-model.md) can tell who caught what. Status is `open`, `fixed`, `declined`, `follow-up` or `disproved`. A later finding with the same root cause as a closed one is matched to it, not re-opened, unless new code brought it back.
 
 ## 6. Fix (one fixer, in order)
 
@@ -109,7 +110,7 @@ Next round only while a finding at or above the fix line is open, or a fix chang
 
 ## 8. Proof pack
 
-Write `.review/<branch>/pack.md` using [the pack format](references/proof-pack.md), then give the user:
+Write `.review/<branch>/<model>/pack.md` using [the pack format](references/proof-pack.md), then give the user:
 
 - **Verdict:** Ship, Needs you, or Not ready, with the tier.
 - **Needs you:** only what a person must decide or look at (High tier, disputes, Not run behaviors, taste calls).
@@ -117,12 +118,12 @@ Write `.review/<branch>/pack.md` using [the pack format](references/proof-pack.m
 - **Findings:** each with score, lens and status: fixed (with proof), declined (why), follow-up.
 - **Rounds and cost.**
 
-On High tier, end the pack with the [cross-model check](references/cross-model.md) prompt and list it under Needs you. If `visualize` is installed, offer to turn the pack into a page. If a PR is open and the user asked to update it, put a short **Review** section in the PR description: verdict, rounds, the score table, and how it was proven. Never post screenshots that might show secrets or real customer data.
+On High tier, recommend a [cross-model check](references/cross-model.md) under Needs you if one hasn't run. If `visualize` is installed, offer to turn the pack into a page. If a PR is open and the user asked to update it, put a short **Review** section in the PR description: verdict, rounds, the score table, and how it was proven. Never post screenshots that might show secrets or real customer data.
 
 ## Before you reply
 
 Check each, and fix what's missing before you answer:
-- `.review/<branch>/pack.md` exists and follows the pack format.
+- `.review/<branch>/<model>/pack.md` exists and follows the pack format.
 - Every changed behavior has a row in Proofs. Every screen flow has a video and screenshots from `scripts/proof.mjs` (desktop, plus phone if a screen changed).
 - `ledger.json` lists every finding with its score and status.
 - Every fixed finding has its repro passing after the fix.

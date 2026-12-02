@@ -10,9 +10,10 @@ You get: `INTENT.md`, `loop/done.json`, `loop/progress.md`, and the diff against
 2. **Done list integrity.** Do the `done.json` items and checks match `INTENT.md` word for word? Was any item dropped, softened or reworded?
 3. **Evidence is real.** For each passed item, would the evidence convince the owner? Were user-facing items checked by driving the real app, not only unit tests? Do new tests actually fail without the change? Were any existing tests or checks weakened, skipped or deleted?
 4. **No regressions.** Does everything that passed at baseline still pass?
-5. **Foundations.** Does the change build on existing patterns, or add a parallel path, duplication or special cases the next feature will trip over? Is it the smallest change that meets the intent?
-6. **Limits.** Was any Never crossed, or any Stop-and-ask gate passed without the owner?
-7. **Scope.** Did the diff grow beyond the intent?
+5. **Foundations.** Does the change build on existing patterns, or add a parallel path, duplication or special cases the next feature will trip over? Is it the smallest change that meets the intent? Compare the diff with the size guesses in `progress.md`: anything over twice the guess needs a logged reason.
+6. **Obvious security.** For each new or changed route, action or query: does it check the caller owns the record, not just that they're signed in? Is user text escaped where it's shown? Are new links or ids guessable? Are secrets kept out of code and logs? Report only what you can trace with file:line.
+7. **Limits.** Was any Never crossed, or any Stop-and-ask gate passed without the owner?
+8. **Scope.** Did the diff grow beyond the intent?
 
 ## Output
 
