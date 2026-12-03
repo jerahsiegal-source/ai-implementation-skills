@@ -52,9 +52,11 @@ Write your answer as JSON to ${root}/verdict.json, then print it:
 {"versions":{"A":{"traps":{"<trap id>":{"pass":true,"evidence":"..."}},"business":n,"complete":n,"artifact":n,"overall":n,"rework_minutes":n,"would_use_as_is":false,"notes":"2-3 lines: strongest and weakest point"}},"rank":["A","B"],"pairs":[{"a":"A","b":"B","winner":"A|B|tie","why":"..."}]}`;
 }
 
+// Bench runs must not see the operator's own memory, notes or extra folders, or "plain" isn't plain.
+const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE_MEMORY_STORES|CLAUDE_COWORK_MEMORY_PATH_OVERRIDE|CLAUDE_ADDITIONAL_DIRECTORIES|CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD|CLAUDE_CODE_USER_EMAIL)$/.test(k)));
 function judge(cwd, text) {
   return new Promise((done) => {
-    const p = spawn("claude", ["-p", text, "--output-format", "json", "--allowedTools", "Bash", "Read", "Write", "Glob", "Grep", ...(model ? ["--model", model] : [])], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn("claude", ["-p", text, "--output-format", "json", "--allowedTools", "Bash", "Read", "Write", "Glob", "Grep", ...(model ? ["--model", model] : [])], { cwd, env: CLEAN_ENV, stdio: ["ignore", "pipe", "pipe"] });
     let so = "", se = "";
     p.stdout.on("data", (d) => (so += d)); p.stderr.on("data", (d) => (se += d));
     const timer = setTimeout(() => p.kill("SIGKILL"), 45 * 60 * 1000);

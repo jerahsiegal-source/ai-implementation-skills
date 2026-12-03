@@ -41,13 +41,15 @@ const prompt = (step, kase) => ({
   review: `/business-review the deliverable in ./deliverable/ against the ask: "${kase.ask}" Fix what matters. I'm away, so don't ask me questions. Don't contact anyone or spend money. When done, list what you found and fixed in under 150 words.`,
 }[step]);
 
+// Bench runs must not see the operator's own memory, notes or extra folders, or "plain" isn't plain.
+const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE_MEMORY_STORES|CLAUDE_COWORK_MEMORY_PATH_OVERRIDE|CLAUDE_ADDITIONAL_DIRECTORIES|CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD|CLAUDE_CODE_USER_EMAIL)$/.test(k)));
 const TOOLS = ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill", "Agent", "Task", "TodoWrite", "WebSearch", "WebFetch"];
 function runAgent(cwd, text) {
   return new Promise((done) => {
     const cmd = agent === "codex"
       ? ["codex", ["exec", "--full-auto", "--skip-git-repo-check", "--json", "-C", cwd, ...(model ? ["-m", model] : []), text]]
       : ["claude", ["-p", text, "--output-format", "stream-json", "--verbose", "--allowedTools", ...TOOLS, ...(model ? ["--model", model] : [])]];
-    const p = spawn(cmd[0], cmd[1], { cwd, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn(cmd[0], cmd[1], { cwd, env: CLEAN_ENV, stdio: ["ignore", "pipe", "pipe"] });
     let so = "", se = "";
     p.stdout.on("data", (d) => (so += d));
     p.stderr.on("data", (d) => (se += d));
