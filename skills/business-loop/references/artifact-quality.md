@@ -6,9 +6,8 @@ A good analysis in a broken or bloated file fails. This guide lists the Layer 3 
 
 | Skill | Use it for |
 |---|---|
-| `visualize` | HTML reports, dashboards, status and decision pages |
 | `chart` | Any chart: picking the right type, honest axes, accessible color |
-| `design` + the design kit | Any page or tool UI. Run `node ../design-kit/scripts/check-page.mjs <file> --out loop/evidence/page` and the kit's [quality check](../../design-kit/quality-check.md) |
+| The design kit | Any page or tool UI: run `node ../design-kit/scripts/check-page.mjs <file> --out loop/evidence/page` |
 | `my-voice` | Writing that goes out under the owner's name (emails, posts, proposals) |
 | `deslop` | Any prose: `python3 ../deslop/scripts/lint.py <file>` |
 
@@ -42,7 +41,7 @@ Common bloat to cut: several alternative plans when one is recommended (keep one
 
 Run it last, once the content has passed, so it never fights the substance. Its job is to make the page easy to look at: room to breathe, one thing to look at first, detail behind a click.
 
-With the `visualize` or `design` skill installed, follow its `SKILL.md` and the design kit's quality check. Otherwise, check each of these against the screenshots:
+Check each of these against the screenshots, and fix the page in place:
 
 - **5-second test:** the verdict and the first action are the biggest thing on screen. Nothing competes with them.
 - **Room:** generous space between sections (at least 32px), body text at 16px or more, line length around 65 characters, no more than 3 lines per paragraph.
