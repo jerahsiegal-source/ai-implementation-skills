@@ -7,6 +7,10 @@ description: Turn a business ask (GTM plan, financial model, pricing tool, inves
 
 Own a business deliverable from the ask to a verified, finished file. Like a coding loop that builds, runs the tests, fixes and re-runs, this loop builds the work, tests it against a written contract, fixes what fails, opens the real artifact, and stops only when the contract passes or a real blocker is reached. Works the same in Claude Code and Codex. Best started under `/goal` so it keeps going across turns.
 
+## No light mode
+
+Run every step for every task, small or large. That means a contract with its lock, at least one automated check, a fresh challenger, an inspection of the real file, and the release gate. Scale how big each step is (a short email might have 15 checks and a one-round challenge), but never skip one, even when the work looks easy or the owner is away. Skipping steps is how this loop ends up no better than a plain answer. Your final reply must include the `validate-contract.mjs` verdict line. If you didn't run it, you aren't done.
+
 ## What "done" means
 
 Three dimensions, and **each must pass on its own**. A beautiful report with bad strategy fails. A sound model with a broken interface fails. A strong GTM plan without an executable calendar fails.
