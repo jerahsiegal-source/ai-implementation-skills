@@ -19,7 +19,7 @@ if (existsSync(settingsPath)) {
 
 s.hooks ??= {};
 const groups = (s.hooks.SessionStart ?? []).map((g) => ({ ...g, hooks: (g.hooks ?? []).filter((h) => !isOurs(h)) })).filter((g) => g.hooks.length);
-if (!remove) groups.push({ matcher: "compact", hooks: [{ type: "command", command: `node "${script}"`, timeout: 10 }] });
+if (!remove) groups.push({ matcher: "compact|clear", hooks: [{ type: "command", command: `node "${script}"`, timeout: 10 }] });
 if (groups.length) s.hooks.SessionStart = groups; else delete s.hooks.SessionStart;
 if (!Object.keys(s.hooks).length) delete s.hooks;
 writeFileSync(settingsPath, JSON.stringify(s, null, 2) + "\n");

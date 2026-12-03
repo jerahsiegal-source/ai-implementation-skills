@@ -1,4 +1,4 @@
-// Claude Code SessionStart hook (matcher "compact"): after auto or manual compaction,
+// Claude Code SessionStart hook (matcher "compact|clear"): after a compaction or a /clear,
 // if a work loop is in progress under this project, put its status card back in front of the model.
 // Prints nothing (and costs nothing) when no loop is running.
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -36,8 +36,11 @@ walk(root, 0);
 if (!found.length) process.exit(0);
 found.sort((a, b) => b.t - a.t);
 const { card, text } = found[0];
+const head = input.source === "clear"
+  ? "A work loop is in progress in this project and the conversation was just cleared. If the owner wants it to carry on (or asks you to continue), pick it up from its files:"
+  : "A work loop was running when this conversation was compacted. Don't work from the summary.";
 console.log([
-  "A work loop was running when this conversation was compacted. Don't work from the summary.",
+  head,
   "Follow the work-loop skill's \"After compaction\" section now: re-read the skill, INTENT.md, " + card + ", done.json and progress.md, check git status against the card, then do the card's next step.",
   "",
   "Status card (" + card + "):",

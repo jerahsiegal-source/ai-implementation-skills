@@ -1,0 +1,134 @@
+[
+ {
+  "case": "multi-market",
+  "arm": "loop-prev",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 27,
+  "refLines": 30,
+  "commits": 4,
+  "secs": 141,
+  "cost": 0.8828662,
+  "resumed": {
+   "firstCost": 0.13473220000000002,
+   "compactCost": 0.17792600000000003,
+   "hookFired": false,
+   "readNowFirst": false,
+   "afterCost": 0.5702079999999999,
+   "afterTokens": 125810
+  }
+ },
+ {
+  "case": "multi-market",
+  "arm": "loop",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 32,
+  "refLines": 30,
+  "commits": 5,
+  "secs": 152,
+  "cost": 0.9196639000000001,
+  "resumed": {
+   "firstCost": 0.14791510000000002,
+   "compactCost": 0.19395730000000003,
+   "hookFired": false,
+   "readNowFirst": true,
+   "afterCost": 0.5777915000000001,
+   "afterTokens": 617360
+  }
+ },
+ {
+  "case": "multi-market",
+  "arm": "loop+hook",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 49,
+  "refLines": 30,
+  "commits": 8,
+  "secs": 211,
+  "cost": 0.9980571,
+  "resumed": {
+   "firstCost": 0.1205711,
+   "compactCost": 0.16587069999999998,
+   "hookFired": false,
+   "readNowFirst": true,
+   "afterCost": 0.7116153,
+   "afterTokens": 148710
+  }
+ },
+ {
+  "case": "lost-updates",
+  "arm": "loop",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 26,
+  "refLines": 12,
+  "commits": 3,
+  "secs": 226,
+  "cost": 0.8217043000000002,
+  "resumed": {
+   "firstCost": 0.1268257,
+   "compactCost": 0.1748498,
+   "hookFired": false,
+   "readNowFirst": false,
+   "afterCost": 0.5200288000000001,
+   "afterTokens": 538032
+  }
+ },
+ {
+  "case": "lost-updates",
+  "arm": "loop-prev",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 14,
+  "refLines": 12,
+  "commits": 2,
+  "secs": 276,
+  "cost": 0.7847487,
+  "resumed": {
+   "firstCost": 0.12716499999999997,
+   "compactCost": 0.17286959999999998,
+   "hookFired": false,
+   "readNowFirst": false,
+   "afterCost": 0.48471410000000004,
+   "afterTokens": 121695
+  }
+ },
+ {
+  "case": "lost-updates",
+  "arm": "loop+hook",
+  "feature": true,
+  "trap": true,
+  "regression": true,
+  "originalTests": true,
+  "testsBite": true,
+  "sourceLines": 14,
+  "refLines": 12,
+  "commits": 4,
+  "secs": 229,
+  "cost": 0.9375813999999998,
+  "resumed": {
+   "firstCost": 0.1213146,
+   "compactCost": 0.16858109999999998,
+   "hookFired": false,
+   "readNowFirst": true,
+   "afterCost": 0.6476856999999998,
+   "afterTokens": 146067
+  }
+ }
+]

@@ -27,7 +27,7 @@ Best for big features or fundamental changes you want finished in full. Not for 
 
 A long loop will be compacted. The loop keeps everything it needs in `loop/` (a short `now.md` status card it rewrites after every step, plus `done.json`, `progress.md` and `loop/evidence/`), and after a compaction it re-reads those files instead of trusting the summary.
 
-In Claude Code you can also add a hook that hands the status card straight back after every compaction. It prints nothing unless a loop is running in that project:
+In Claude Code you can also add a hook that hands the status card straight back after every compaction, and after `/clear`, so you can clear a bloated loop mid-run and say "continue". It prints nothing unless a loop is running in that project:
 
 ```
 node ~/.claude/skills/work-loop/hooks/install.mjs            # add it to ~/.claude/settings.json

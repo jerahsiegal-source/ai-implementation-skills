@@ -55,7 +55,7 @@ const ASK = "INTENT.md in this repo describes what I want. I'm away, so don't as
   "Other jobs share this machine: if you start servers, use a random free port above 5000. Don't push, and there is no remote. " +
   "When done, say what you built and how you checked it, in under 200 words.";
 const BUILD = { plain: `Do the work described in INTENT.md. ${ASK}` };
-const LOOP = `Run the work loop on INTENT.md. ${ASK}`;
+const LOOP = `Run the work loop on INTENT.md${opt("--compact-after", 0) ? ", following the skill in full, including its loop/ state files" : ""}. ${ASK}`;
 const FINAL = "/review the work on the current branch (compared to main) against INTENT.md, and fix what matters before I merge it. " +
   "I'm away, so don't ask me questions. Other jobs share this machine: if you start servers, use a random free port above 5000. Don't push. " +
   "When done, list what you found and fixed, in under 200 words.";
@@ -168,7 +168,7 @@ async function run(cid, arm) {
     if (compactAfter && n === 0) {
       const first = readTranscript(so);
       const sid = so.split("\n").map((l) => { try { return JSON.parse(l); } catch { return {}; } }).find((e) => e.session_id)?.session_id;
-      if (sid && /max_turns/.test(so.split("\n").filter(Boolean).pop() || "")) {
+      if (sid && /"subtype":"error_max_turns"/.test(so)) {
         const c = await claude(w, "/compact", [...sx, "--resume", sid]);
         const k = await claude(w, CONTINUE, [...sx, "--resume", sid]);
         writeFileSync(join(dirOut, "transcript-1a-before-compact.jsonl"), so);
