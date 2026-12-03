@@ -31,7 +31,10 @@ Facts a careful expert would establish from those files (hidden from the makers)
 ${kase.facts}
 
 How to judge:
-1. Open each version the way the owner would. For HTML, use Playwright (require('playwright'), chromium.launch()) at 1280x860 and 390x844, look at screenshots, and use the controls. For documents, read them in full. For spreadsheets or decks, open or convert them (LibreOffice is installed: soffice --headless --convert-to pdf).
+1. Open each version the way the owner would. This is required, not optional:
+   - HTML: write a small Playwright script (require('playwright'), chromium.launch()) that saves full-page screenshots of each version at 1280x860 and 390x844 to ${root}/shots/<label>-desktop.png and <label>-phone.png, then Read every screenshot and look at it. If there are controls (inputs, sliders, tabs, scenario switches), change at least two in each version and record what changed on the page.
+   - Documents (md, pdf, docx): read them in full. Spreadsheets or decks: convert with LibreOffice (soffice --headless --convert-to pdf --outdir ${root}/shots) and look at each page.
+   Your artifact score must be based on what you saw, and your notes must mention one concrete visual observation per version.
 2. For each version and each trap below, decide pass or fail. Quote or describe the exact evidence (a line, a number, what happened when you clicked). If the version doesn't address it, it fails.
 ${kase.traps.map((t) => `   - ${t.id}: ${t.check}`).join("\n")}
 3. Score each version 0-10 on:
