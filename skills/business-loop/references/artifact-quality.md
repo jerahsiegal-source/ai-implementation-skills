@@ -38,6 +38,21 @@ If the ask names a length, it's the limit. Check it by printing to PDF (Playwrig
 
 Common bloat to cut: several alternative plans when one is recommended (keep one line each for the others), more than 3 scenarios, sensitivity tables nobody asked for, and methodology prose.
 
+## Final design pass
+
+Run it last, once the content has passed, so it never fights the substance. Its job is to make the page easy to look at: room to breathe, one thing to look at first, detail behind a click.
+
+With the `visualize` or `design` skill installed, follow its `SKILL.md` and the design kit's quality check. Otherwise, check each of these against the screenshots:
+
+- **5-second test:** the verdict and the first action are the biggest thing on screen. Nothing competes with them.
+- **Room:** generous space between sections (at least 32px), body text at 16px or more, line length around 65 characters, no more than 3 lines per paragraph.
+- **Less on screen:** detail goes into `<details>`, tabs or an appendix, so the first screen has a headline, 3 to 5 key numbers and one chart or table, not everything.
+- **Tables and charts over prose** for numbers, schedules and comparisons. One accent color, and status shown with a word plus a color.
+- **Phone width:** nothing scrolls sideways. Tables scroll inside their own box. Controls can be tapped.
+- **Both themes** readable if the page follows the system theme.
+
+Change only the presentation. Every number, claim and control works the same after the pass. Prove it by re-running the functional checks and `trace-numbers.mjs`.
+
 ## Inspection by format
 
 | Format | Required inspection | Typical checks |

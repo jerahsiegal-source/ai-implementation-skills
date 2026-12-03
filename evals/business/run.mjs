@@ -3,6 +3,7 @@
 //   plain        no skills, same ask, same files, same tools
 //   loop         business-loop + business-kit installed; the ask starts with "Run the business loop"
 //   loop+review  parked: needs skills/business-review, which is not in the repo right now
+//   loop+design  the loop with the design skills installed, so its final design pass uses visualize/design and the page checker
 //   strategy+loop  strategy writes the brief (owner away, so it decides), then the loop
 // Each run gets a fresh folder with ./inputs. Only ./deliverable/ is judged (see judge.mjs).
 import { spawn } from "node:child_process";
@@ -27,6 +28,7 @@ const ARM = {
   plain: { skills: [], steps: ["build"] },
   loop: { skills: ["business-loop", "business-kit"], steps: ["loop"] },
   "loop+review": { skills: ["business-loop", "business-kit", "business-review"], steps: ["loop", "review"] },
+  "loop+design": { skills: ["business-loop", "business-kit", "visualize", "design", "design-kit", "chart", "deslop"], steps: ["loop"] },
   "strategy+loop": { skills: ["strategy", "business-loop", "business-kit"], steps: ["strategy", "loop"] },
 };
 

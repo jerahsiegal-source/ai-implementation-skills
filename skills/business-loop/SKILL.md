@@ -83,7 +83,12 @@ When the draft is complete, start a **fresh challenger** subagent with [challeng
 1. **Render** the final artifact in its intended format. Use `visualize` (pages, reports, dashboards), `chart` (charts), `my-voice` (writing in the owner's voice) and `deslop` (any prose) when they're installed. Otherwise follow [artifact-quality.md](references/artifact-quality.md) directly.
 2. **Inspect the real file the way its reader will.** Screenshot every slide or page at its intended size and look at each one. Open the spreadsheet and recalculate it. Open the HTML tool in a browser, run the functional tests, and check it on a phone-width screen. Read page one as the decision-maker, in under a minute. If something fails, fix that part only, re-render it, then check the whole for regressions.
 3. **Cut pass.** Measure the deliverable against its length budget (printed page count, slide count or word count). For each section, ask: would the reader miss this if it were gone? Move or delete everything that fails, including extra scenarios, alternative plans and methodology the decision doesn't need. They stay in `loop/` or a collapsed appendix. Re-render and re-inspect afterwards.
-4. Run `node scripts/trace-numbers.mjs <deliverable> loop/numbers.json` on the final file and fix anything it can't trace.
+4. **Final design pass** (every deliverable a person looks at: pages, reports, dashboards, tools, decks). The work is right by now. This pass makes it easy to look at, without changing what it says. Follow [artifact-quality.md](references/artifact-quality.md#final-design-pass):
+   - If the `visualize` skill is installed (reports, plans, updates, dashboards) or the `design` skill is (tools and apps), read its `SKILL.md` and follow it to rebuild the presentation layer from the same content and `numbers.json`. Running it from inside the loop counts as the owner's request, so skip any "offer, don't run" step. Use `chart` for charts when it's installed.
+   - Run the design kit's page checker if it's installed (`node <skills>/design-kit/scripts/check-page.mjs deliverable/index.html --out loop/evidence/design`) until it reports 0 FAIL. Then look at the desktop and phone screenshots.
+   - Without those skills, apply the built-in pass in artifact-quality.md.
+   - Afterwards, re-run the functional checks and `trace-numbers.mjs`. A design pass that changes a number, or breaks a control, is a regression.
+5. Run `node scripts/trace-numbers.mjs <deliverable> loop/numbers.json` on the final file and fix anything it can't trace.
 
 ## 7. Release gate
 
