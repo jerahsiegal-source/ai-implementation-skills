@@ -5,7 +5,7 @@ description: Turn a business ask (GTM plan, financial model, pricing tool, inves
 
 # Business Loop
 
-Own a business deliverable from the ask to a verified, finished file. Like a coding loop that builds, runs the tests, fixes and re-runs, this loop builds the work, tests it against a written contract, fixes what fails, opens the real artifact, and stops only when the contract passes or a real blocker is reached. Works the same in Claude Code and Codex. Best started under `/goal` so it keeps going across turns.
+Own a business deliverable from the ask to a verified, finished file. Like a coding loop that builds, runs the tests, fixes and re-runs, this loop builds the work, tests it against a written contract, fixes what fails, opens the real artifact, and stops only when the contract passes or a real blocker is reached. Best started under `/goal` so it keeps going across turns.
 
 ## No light mode
 
@@ -23,7 +23,7 @@ Three dimensions, and **each must pass on its own**. A beautiful report with bad
 
 Checks come from three layers: **universal** (every task), **domain** (what an expert in this field checks), and **artifact** (what this format needs). The contract, the ledger and the release gate are defined in [acceptance-contract.md](references/acceptance-contract.md).
 
-Scripts live in this skill's `scripts/` folder. Call them by full path, for example `node ~/.claude/skills/business-loop/scripts/validate-contract.mjs` (in Codex, use `~/.agents/skills/...`). Below they are written as `scripts/...`. They need only Node.
+Scripts live in this skill's `scripts/` folder. Call them by full path, for example `node ~/.claude/skills/business-loop/scripts/validate-contract.mjs`. Below they are written as `scripts/...`. They need only Node.
 
 ## Ground rules
 

@@ -1,5 +1,5 @@
-// Business bench: does business-loop make business work better than plain Claude/Codex?
-// node evals/business/run.mjs --out <dir> [--cases a,b] [--arms plain,loop,loop+review] [--jobs 3] [--agent claude|codex] [--model m] [--tag r1]
+// Business bench: does business-loop make business work better than plain Claude Code?
+// node evals/business/run.mjs --out <dir> [--cases a,b] [--arms plain,loop,loop+review] [--jobs 3] [--model m] [--tag r1]
 //   plain        no skills, same ask, same files, same tools
 //   loop         business-loop + business-kit installed; the ask starts with "Run the business loop"
 //   loop+review  parked: needs skills/business-review, which is not in the repo right now
@@ -19,7 +19,7 @@ const out = resolve(opt("--out", "/tmp/business-bench"));
 const cases = opt("--cases", readdirSync(join(here, "cases")).join(",")).split(",").filter(Boolean);
 const arms = opt("--arms", "plain,loop").split(",");
 const jobs = Number(opt("--jobs", 3));
-const agent = opt("--agent", "claude");
+const agent = "claude";
 const model = opt("--model", "");
 const tag = opt("--tag", "r1");
 const TIMEOUT_MIN = Number(opt("--timeout", 75));
@@ -48,9 +48,7 @@ const CLEAN_ENV = Object.fromEntries(Object.entries(process.env).filter(([k]) =>
 const TOOLS = ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "Skill", "Agent", "Task", "TodoWrite", "WebSearch", "WebFetch"];
 function runAgent(cwd, text) {
   return new Promise((done) => {
-    const cmd = agent === "codex"
-      ? ["codex", ["exec", "--full-auto", "--skip-git-repo-check", "--json", "-C", cwd, ...(model ? ["-m", model] : []), text]]
-      : ["claude", ["-p", text, "--output-format", "stream-json", "--verbose", "--allowedTools", ...TOOLS, ...(model ? ["--model", model] : [])]];
+    const cmd = ["claude", ["-p", text, "--output-format", "stream-json", "--verbose", "--allowedTools", ...TOOLS, ...(model ? ["--model", model] : [])]];
     const p = spawn(cmd[0], cmd[1], { cwd, env: CLEAN_ENV, stdio: ["ignore", "pipe", "pipe"] });
     let so = "", se = "";
     p.stdout.on("data", (d) => (so += d));
@@ -73,9 +71,6 @@ function readTranscript(text) {
       const u = e.usage || {};
       tokens = ["input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"].reduce((s, k) => s + (u[k] || 0), 0);
     }
-    // Codex --json: token counts arrive on turn.completed events
-    if (e.type === "turn.completed" && e.usage) tokens = (tokens || 0) + (e.usage.input_tokens || 0) + (e.usage.output_tokens || 0);
-    if (e.type === "item.completed" && e.item?.type === "agent_message") reply = e.item.text || reply;
   }
   return { cost, tokens, reply, turns, helpers, skills };
 }
@@ -89,7 +84,7 @@ async function run(cid, arm) {
   cpSync(join(here, "cases", cid, "inputs"), join(w, "inputs"), { recursive: true });
   const a = ARM[arm];
   if (!a) throw new Error(`unknown arm ${arm}`);
-  for (const d of [".claude/skills", ".agents/skills"]) for (const s of a.skills) cpSync(join(root, "skills", s), join(w, d, s), { recursive: true });
+  for (const s of a.skills) cpSync(join(root, "skills", s), join(w, ".claude/skills", s), { recursive: true });
   const t0 = Date.now(); const steps = [];
   for (const step of a.steps) {
     const s0 = Date.now();

@@ -18,7 +18,7 @@ Give it a business ask: a GTM plan, a financial model, a pricing tool, a deck, a
 /goal Run the business-loop skill: build a 90-day GTM plan to reach $10k MRR from the files in ./inputs, until the release gate says READY or a stop report is printed.
 ```
 
-In Codex, use `$business-loop`. Without `/goal`, just say *"Run the business loop on this."*
+Without `/goal`, just say *"Run the business loop on this."*
 
 ## Scripts (Node only)
 
@@ -31,8 +31,7 @@ In Codex, use `$business-loop`. Without `/goal`, just say *"Run the business loo
 
 ## Install
 
-- **Claude Code:** `~/.claude/skills/business-loop/` (plus `business-kit`)
-- **Codex:** `~/.agents/skills/business-loop/` (plus `business-kit`)
+`~/.claude/skills/business-loop/` (plus `business-kit`).
 
 Or run `./install.sh` / `install.ps1` from the repo root.
 

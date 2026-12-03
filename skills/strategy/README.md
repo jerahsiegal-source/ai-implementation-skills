@@ -11,7 +11,7 @@ Use it when the destination is the open question, for example "Which market shou
 | "Set our direction, then make the GTM plan." | strategy → business-loop |
 | "Our whole 2027 strategy and operating plan." | strategy → business-loop |
 
-Install: `~/.claude/skills/strategy/` (Claude Code), `~/.agents/skills/strategy/` (Codex).
+Install: `~/.claude/skills/strategy/`.
 
 ---
 Built by [Jerah Siegal](https://www.linkedin.com/in/jerah-siegal-ai-tech/) · MIT License

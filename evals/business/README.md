@@ -1,6 +1,6 @@
 # Business bench
 
-Is `business-loop` better than plain Claude or Codex at real business work? Each case is a realistic ask, with input files and **hidden traps**: the things a careful expert would catch, such as cash revenue counted as MRR, an API cost higher than the price, or an unrealistic board target.
+Is `business-loop` better than plain Claude Code at real business work? Each case is a realistic ask, with input files and **hidden traps**: the things a careful expert would catch, such as cash revenue counted as MRR, an API cost higher than the price, or an unrealistic board target.
 
 | Case | Tests |
 |---|---|
@@ -13,7 +13,7 @@ Is `business-loop` better than plain Claude or Codex at real business work? Each
 ## Run
 
 ```
-node evals/business/run.mjs --out /tmp/bb --tag r1 [--cases gtm-90d] [--arms plain,loop,loop+review] [--agent codex]
+node evals/business/run.mjs --out /tmp/bb --tag r1 [--cases gtm-90d] [--arms plain,loop,loop+review]
 node evals/business/judge.mjs --runs /tmp/bb/r1 --orders 2     # blind judging, two slot orders
 node evals/business/score.mjs /tmp/bb/r1                       # unblind and print the scoreboard
 ```
