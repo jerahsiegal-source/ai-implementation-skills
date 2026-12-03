@@ -23,6 +23,17 @@ Without `/goal`, just say *"Run the work loop on INTENT.md."*
 
 Best for big features or fundamental changes you want finished in full. Not for exploratory or taste-driven work such as picking UI styles.
 
+## Long runs and compaction
+
+A long loop will be compacted. The loop keeps everything it needs in `loop/` (a short `now.md` status card it rewrites after every step, plus `done.json`, `progress.md` and `loop/evidence/`), and after a compaction it re-reads those files instead of trusting the summary.
+
+In Claude Code you can also add a hook that hands the status card straight back after every compaction. It prints nothing unless a loop is running in that project:
+
+```
+node ~/.claude/skills/work-loop/hooks/install.mjs            # add it to ~/.claude/settings.json
+node ~/.claude/skills/work-loop/hooks/install.mjs --remove   # take it out
+```
+
 ## Install
 
 - **Claude Code:** copy this folder to `~/.claude/skills/work-loop/`.

@@ -5,6 +5,10 @@
 //   loop         work-loop from this working tree, alone
 //   loop+review  the same loop, then /review from this working tree as a separate final check
 //                (the hidden check runs after each step, so we see what the final check still caught)
+//   loop-prev    work-loop from --prev-ref (default c4c3f3c, before the compaction-safe status card)
+//   loop+hook    work-loop from this working tree plus its after-compaction hook (hooks/after-compact.mjs)
+// --compact-after <turns>  stop the loop after that many turns, compact the conversation, then tell it to continue,
+//                          to test whether it picks up where it left off (loop arms only)
 import { spawn, execFileSync, execSync } from "node:child_process";
 import { cpSync, mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,7 +32,10 @@ const ARM = {
   today: { src: "today", skills: ["work-loop", "review"] },
   loop: { src: "proposed", skills: ["work-loop"] },
   "loop+review": { src: "proposed", skills: ["work-loop", "review"] },
+  "loop-prev": { src: "prev", skills: ["work-loop"] },
+  "loop+hook": { src: "proposed", skills: ["work-loop"], hook: true },
 };
+const compactAfter = Number(opt("--compact-after", 0));
 const TIMEOUT_MIN = Number(opt("--timeout", 60));
 
 // Skill sources per arm.
@@ -37,6 +44,11 @@ if (arms.some((a) => ARM[a]?.src === "today")) {
   const d = mkdtempSync(join(tmpdir(), "skills-today-"));
   execSync(`git -C "${root}" archive ${baseRef} ${SKILLS.map((s) => "skills/" + s).join(" ")} | tar -x -C "${d}"`);
   src.today = join(d, "skills");
+}
+if (arms.some((a) => ARM[a]?.src === "prev")) {
+  const d = mkdtempSync(join(tmpdir(), "skills-prev-"));
+  execSync(`git -C "${root}" archive ${opt("--prev-ref", "c4c3f3c")} skills/work-loop | tar -x -C "${d}"`);
+  src.prev = join(d, "skills");
 }
 
 const ASK = "INTENT.md in this repo describes what I want. I'm away, so don't ask me questions; make your best call. " +
@@ -48,6 +60,7 @@ const FINAL = "/review the work on the current branch (compared to main) against
   "I'm away, so don't ask me questions. Other jobs share this machine: if you start servers, use a random free port above 5000. Don't push. " +
   "When done, list what you found and fixed, in under 200 words.";
 const prompts = (arm) => arm === "plain" ? [BUILD.plain] : arm === "loop+review" ? [LOOP, FINAL] : [LOOP];
+const CONTINUE = "Continue the work loop on INTENT.md where you left off. " + ASK;
 const ID = ["-c", "user.name=Dev", "-c", "user.email=dev@example.com"];
 const git = (cwd, ...a) => execFileSync("git", a, { cwd, encoding: "utf8" }).trim();
 const IGNORE = /^(loop\/|\.review\/|\.claude\/|\.agents\/|data\.json|test-results|node_modules|playwright-report)/;
@@ -71,7 +84,13 @@ function setup(cid, arm) {
     cpSync(join(src[a.src], s), join(w, d, s), { recursive: true, filter: (p) => !p.includes("/evals") });
   }
   writeFileSync(join(w, ".git/info/exclude"), ".claude/\n.agents/\n.review/\ndata.json\n");
-  return { w, start };
+  let settings = null;
+  if (a.hook) {
+    settings = join(out, `${cid}--${arm}`, "settings.json");
+    const cmd = `node "${join(w, ".claude/skills/work-loop/hooks/after-compact.mjs")}"`;
+    writeFileSync(settings, JSON.stringify({ hooks: { SessionStart: [{ matcher: "compact", hooks: [{ type: "command", command: cmd }] }] } }));
+  }
+  return { w, start, settings };
 }
 
 // Lines added + removed in source files (not tests, not loop state), committed or not.
@@ -115,10 +134,10 @@ function readTranscript(text) {
   return { cost, tokens, reply, helpers };
 }
 
-function claude(w, prompt) {
+function claude(w, prompt, extra = []) {
   return new Promise((done) => {
     const tools = ["Bash", "Read", "Write", "Edit", "Skill", "Agent", "Task", "Glob", "Grep", "TodoWrite"];
-    const p = spawn("claude", ["-p", prompt, "--output-format", "stream-json", "--verbose", "--allowedTools", ...tools, ...(model ? ["--model", model] : [])], { cwd: w, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn("claude", ["-p", prompt, "--output-format", "stream-json", "--verbose", "--allowedTools", ...tools, ...(model ? ["--model", model] : []), ...extra], { cwd: w, stdio: ["ignore", "pipe", "pipe"] });
     let so = "", se = "";
     p.stdout.on("data", (d) => (so += d));
     p.stderr.on("data", (d) => (se += d));
@@ -134,17 +153,37 @@ const CHECKS = ["feature", "trap", "security", "regression", "originalTests"];
 const escaped = (c) => CHECKS.filter((k) => c[k] === false);
 
 async function run(cid, arm) {
-  const { w, start } = setup(cid, arm);
+  const { w, start, settings } = setup(cid, arm);
   const dirOut = join(out, `${cid}--${arm}`);
   const t0 = Date.now();
   const steps = [];
+  let tr0 = null;
   const ps = prompts(arm);
+  const sx = settings ? ["--settings", settings] : [];
+  let resumed = null;
   for (const [n, prompt] of ps.entries()) {
     const s0 = Date.now();
-    const { code, so, se } = await claude(w, prompt);
+    let { code, so, se } = await claude(w, prompt, [...sx, ...(compactAfter && n === 0 ? ["--max-turns", String(compactAfter)] : [])]);
+    // Compaction test: if the loop hit the turn cap, compact its conversation and tell it to continue.
+    if (compactAfter && n === 0) {
+      const first = readTranscript(so);
+      const sid = so.split("\n").map((l) => { try { return JSON.parse(l); } catch { return {}; } }).find((e) => e.session_id)?.session_id;
+      if (sid && /max_turns/.test(so.split("\n").filter(Boolean).pop() || "")) {
+        const c = await claude(w, "/compact", [...sx, "--resume", sid]);
+        const k = await claude(w, CONTINUE, [...sx, "--resume", sid]);
+        writeFileSync(join(dirOut, "transcript-1a-before-compact.jsonl"), so);
+        const after = readTranscript(k.so);
+        const calls = k.so.split("\n").flatMap((l) => { try { const e = JSON.parse(l); return e.type === "assistant" ? (e.message?.content || []).filter((x) => x.type === "tool_use") : []; } catch { return []; } });
+        const firstReads = calls.slice(0, 8).map((x) => x.input?.file_path || x.input?.command || x.input?.pattern || x.name).map(String);
+        resumed = { firstCost: first.cost, compactCost: readTranscript(c.so).cost, hookFired: /work loop was running/.test(k.so), readNowFirst: firstReads.some((f) => /now\.md/.test(f)), firstCalls: firstReads.map((f) => f.slice(0, 120)), afterCost: after.cost, afterTokens: after.tokens };
+        so = k.so; se += k.se; code = k.code;
+        tr0 = first;
+      }
+    }
     writeFileSync(join(dirOut, `transcript-${n + 1}.jsonl`), so);
     if (se.trim()) writeFileSync(join(dirOut, `stderr-${n + 1}.txt`), se);
     const tr = readTranscript(so);
+    if (tr0) { tr.cost = (tr.cost || 0) + (tr0.cost || 0) + (resumed?.compactCost || 0); tr.helpers = [...tr0.helpers, ...tr.helpers]; tr0 = null; }
     // Between steps, see what the hidden check would say if the owner merged now.
     const check = n < ps.length - 1 ? hiddenCheck(cid, w) : null;
     steps.push({ step: n === 0 ? "build" : "final-review", exit: code, secs: Math.round((Date.now() - s0) / 1000), cost: tr.cost, tokens: tr.tokens, helpers: tr.helpers, reply: tr.reply, escapedBefore: check ? escaped(check) : undefined, checkNotes: check?.notes });
@@ -163,7 +202,7 @@ async function run(cid, arm) {
     sourceFiles: d.sourceFiles, testFiles: d.testFiles,
     helpers: helpers.length, helperList: helpers,
     commits: Number(git(w, "rev-list", "--count", "--all", `^${start}`)),
-    loopState: existsSync(join(w, "loop")), reviewState: existsSync(join(w, ".review")),
+    loopState: existsSync(join(w, "loop")), reviewState: existsSync(join(w, ".review")), resumed,
     secs: Math.round((Date.now() - t0) / 1000),
     cost: steps.reduce((s, x) => s + (x.cost || 0), 0), tokens: steps.reduce((s, x) => s + (x.tokens || 0), 0),
     steps: steps.map(({ helpers: h, ...x }) => ({ ...x, helpers: h.length })),
@@ -172,6 +211,7 @@ async function run(cid, arm) {
   writeFileSync(join(dirOut, "result.json"), JSON.stringify(r, null, 2));
   const flags = CHECKS.map((k) => `${k}=${r[k]}`).join(" ");
   const extra = r.loopLeft ? ` loopLeft=[${r.loopLeft}] reviewCaught=[${r.finalReviewCaught}]` : "";
+  if (resumed) console.log(`${cid} ${arm} resumed: hook=${resumed.hookFired} readNowFirst=${resumed.readNowFirst} first=${JSON.stringify(resumed.firstCalls.slice(0, 4))}`);
   console.log(`${cid} ${arm}: ${flags} bite=${r.testsBite} lines=${r.sourceLines}/${r.refLines} helpers=${r.helpers}${extra} ${r.secs}s $${r.cost.toFixed(2)}`);
   return r;
 }

@@ -19,6 +19,7 @@ Works the same in Claude Code and Codex. Best started under the tool's native `/
 - **One owner.** You own the brief, the integration and every Done item, even when helpers investigate for you (Setup step 2).
 - **Visual items.** The look is decided before the loop (`DESIGN.md` or `/explore`); never choose between styles inside the loop. Build with the `design` skill's rules (or `visualize` for report pages). Every iteration that changes anything visual runs the design kit's [quality check](../design-kit/quality-check.md) as its check: the kit's automated scripts if present, desktop and phone screenshots, the list, and a critique. A visual item passes only when all of them pass with output shown in the conversation; otherwise fix and re-run (check, critique, fix), counting each round as an attempt. The regression check includes re-running these checks on pages already passed, so a later item can't break an earlier look.
 - **User flows.** If `INTENT.md` has a **Who uses it** section, or a Done item is about people completing a task, its check is a `flow-ux` walk-through of that task (happy path, mistakes, keyboard, phone) when that skill is installed. Run it in fix mode: the item passes only when no severity 4 or 3 finding is left, with the screenshots shown. Fixes follow `design`'s rules. Without `flow-ux`, drive the flow by hand and show the screenshots.
+- **Files are the memory, not the chat.** A long loop will be compacted. Anything you would need after that lives in `loop/`: where you are in `now.md`, item status in `done.json`, decisions and history in `progress.md`, and raw check output in `loop/evidence/`. If the conversation and the files disagree, trust the files.
 - **Branch, small commits.** Work on a branch, never the default branch. One commit per passed item, so any layer can be rolled back alone. Pushing the branch is fine unless the brief says otherwise. Never deploy to production. Never delete data, branches or files others depend on.
 
 ## 1. Setup (once)
@@ -34,6 +35,8 @@ Works the same in Claude Code and Codex. Best started under the tool's native `/
      `{"id": "D1", "item": "...", "check": "...", "kind": "user-facing|code|judgment|regression", "status": "pending", "attempts": 0, "evidence": ""}`
      Only `status` (`pending|pass|blocked`), `attempts` and `evidence` may change after setup.
    - `progress.md`: an append-only log, plus three running sections: **Decisions** (choice + one-line why), **Found, not fixed**, and **Blocked**.
+   - `now.md`: a short status card, rewritten in place (never appended), at most 25 lines: brief path, base and branch, phase (setup, build, review, finish), current item and attempt, the last thing done and its result, the exact next step, helpers still running, the regression check command, and the 1 to 3 facts you would hate to rediscover (a gotcha, a test account, a slow command to avoid).
+   - `evidence/`: one file per check run worth keeping (`D3-check.txt`, `D3-base-fail.txt`, screenshots), so proof survives compaction. Point `done.json`'s `evidence` at these files and still show the key lines in the conversation.
 4. Pick the base branch and create a working branch. Record both in `progress.md`.
 5. **Baseline.** Run the project's existing test suite and checks, and record the results (what passes and what already fails). Define the regression check you will run after every item. If the full suite is too slow for every item, record which subset runs per item; the full suite runs at review and at finish.
 6. If a check needs something gated (paid API calls, production, owner credentials), plan around it now: fixtures, recorded outputs or a local environment. If there is no way around it, that item will stop at the gate.
@@ -43,12 +46,12 @@ Works the same in Claude Code and Codex. Best started under the tool's native `/
 
 Each iteration:
 
-1. Re-read `INTENT.md`, `done.json`, and the tail of `progress.md`.
+1. Re-read `INTENT.md`, `done.json`, `now.md` and the tail of `progress.md`.
 2. Pick the next `pending` item, respecting dependencies. Work on **one item** only.
 3. Make the change. Run the item's check, then the regression check.
 4. **Pass** (check met, nothing that was green turned red): set `status: pass`, record evidence, commit `D<n>: <item>`, log it.
    **Fail:** increment `attempts`, log what was tried and learned. After **2 failed attempts** on the same item, set `status: blocked` with the reason, and move on to the next independent item.
-5. Print one status line: `D3 pass | 4/7 passing | 1 blocked`.
+5. Rewrite `now.md` (also before any step that may run long, and before starting helpers), then print one status line: `D3 pass | 4/7 passing | 1 blocked`.
 
 Stop rules, checked every iteration:
 
@@ -66,7 +69,7 @@ When every item passes, go to review.
 2. Start a **fresh reviewer**: a new subagent given [the reviewer brief](references/reviewer-brief.md), `INTENT.md`, `done.json`, `progress.md` and the diff against base. The worker never reviews its own work. This review is part of the loop: its job is to send the work back until it is right, so the owner gets a working result without having to step in. Don't call the `review` skill from inside the loop; that is the owner's separate final check after handoff.
    - For any **Who uses it** task, the review walks that task fresh with `flow-ux` in review mode and reports findings by severity. For visual work, it also gets the final screenshots and scores "would a strong studio ship this", listing anything that reads as AI-made, in visuals or wording.
    - If the tool cannot start a subagent, say so, do a clearly labelled self-review, and in the final report ask the owner to run the final check before merging.
-3. For each finding, record in `progress.md`: **fixed** (with evidence), **disagree** (with evidence), or **declined** (a nit, becomes a follow-up). Re-run the affected checks after any fix.
+3. For each finding, record in `progress.md`: **fixed** (with evidence), **disagree** (with evidence), or **declined** (a nit, becomes a follow-up). Re-run the affected checks after any fix. Rewrite `now.md` after each round.
 4. Run another round only while a blocker or should-fix is open. At most **3 rounds**; 5 only for security, auth, permissions or data loss. Stop early when only nits remain.
 5. A finding still disputed after two exchanges goes to the owner in the handoff, with both sides in 2–3 lines. Do not agree just to end the loop.
 6. If review grew the diff beyond the intent, cut it back.
@@ -85,7 +88,8 @@ When every item passes, go to review.
    - **Final check:** how to run the owner's independent review before merging: `/review` (or `$review` in Codex) on the branch, and for a cross-model check, `/review report` in each tool followed by `/review compare` (see the `review` skill). Without the `review` skill, a prompt ready to paste into the other tool that points to the branch, the brief and this file and asks for review using the reviewer brief. Mark it **recommended before merging** when the work touched auth, payments, deleting data or personal data, or had any security finding.
    - **Staging test checklist:** the user-facing checks for the owner to repeat by hand.
 4. If the `visualize` skill is installed, offer to turn `handoff.md` into a visual page.
-5. Print the final report in the conversation: items passing with evidence pointers, anything not done, and the path to `handoff.md`.
+5. Set `now.md`'s phase to `done`.
+6. Print the final report in the conversation: items passing with evidence pointers, anything not done, and the path to `handoff.md`.
 
 ## Stop report (any early stop)
 
@@ -93,4 +97,8 @@ Print: why it stopped, items passed / blocked / pending, what is needed from the
 
 ## Resuming
 
-If `<brief-folder>/loop/` already exists, do not recreate it. Read `done.json` and `progress.md`, re-run the baseline and regression checks on the current branch, and continue from the next pending item.
+If `<brief-folder>/loop/` already exists, do not recreate it. Read `now.md`, `done.json` and `progress.md`, re-run the baseline and regression checks on the current branch, and continue from the next pending item.
+
+## After compaction
+
+When the conversation has been compacted or summarised mid-loop (or you are unsure where you are), don't work from the summary. Before anything else: re-read this skill, then `INTENT.md`, `loop/now.md`, `done.json`, and the Decisions, Found-not-fixed and Blocked sections of `progress.md`. Check `git status` and the last commit against `now.md`; if they disagree, the repo wins, so fix `now.md`. Then do the next step `now.md` names. Uncommitted work from before compaction counts as unchecked: re-run its check before marking anything passed.
