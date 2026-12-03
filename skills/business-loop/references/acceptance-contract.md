@@ -55,7 +55,7 @@ Every task gets these 11, made specific to it. A customer email doesn't need thr
 | U7 | Feasibility | business | Spend, hours, headcount and dates fit the constraints | An arithmetic check, for example plan hours per week ≤ available hours |
 | U8 | Uncertainty | business | Material risks, adverse cases and the leading indicators that would reveal them are covered, each with a threshold for action | Scenario outputs, plus a list of risks with triggers |
 | U9 | Usability | complete | The reader can act on it without rebuilding missing work: next steps, owners, dates, inputs they can change | A walk-through as the reader: "What do I do on Monday?" is answered |
-| U10 | Communication quality | artifact | Decision first, dense, visual where that helps, no filler or AI tells | Page-one read test; `deslop` lint if installed; no section without a job |
+| U10 | Communication quality | artifact | Decision first, within its length budget, dense, visual where that helps, no filler or AI tells | Printed page or slide count against the budget; page-one read test; `deslop` lint if installed; no section without a job |
 | U11 | Artifact integrity | artifact | The real file was rendered, opened or run and inspected after the last change | Screenshots, recalculation output, functional test log |
 
 ## Layer 2: domain

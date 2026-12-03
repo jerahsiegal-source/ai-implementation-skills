@@ -23,6 +23,21 @@ Use a density standard, not a page limit. Every page, section, chart and paragra
 - Don't use background the reader already knows, conclusions repeated in each section, or generic advice that would fit any company.
 - Titles are short names. Captions are one line or nothing.
 
+### Length budgets
+
+If the ask names a length, it's the limit. Check it by printing to PDF (Playwright `page.pdf({format:'Letter'})`, then count the pages) or by counting slides or words. Otherwise, use these defaults, with anything beyond them going into a collapsed appendix:
+
+| Deliverable | Main body |
+|---|---|
+| Investor or board update, memo | 1–2 printed pages |
+| Board or decision plan | 2–3 pages, plus an appendix |
+| GTM, operating or event plan | Page one is the summary; the rest is a calendar or table the reader works from, not prose |
+| Pitch deck | 10–15 slides |
+| Email or proposal | What the recipient will actually read: an email under 250 words |
+| Interactive model | One screen of inputs and outputs; detail in tabs |
+
+Common bloat to cut: several alternative plans when one is recommended (keep one line each for the others), more than 3 scenarios, sensitivity tables nobody asked for, and methodology prose.
+
 ## Inspection by format
 
 | Format | Required inspection | Typical checks |

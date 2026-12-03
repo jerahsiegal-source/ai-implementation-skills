@@ -15,6 +15,7 @@ One number per finding: how much it would cost the owner to act on the deliverab
 
 - **No evidence, max 4.** A finding needs a recomputation, a quoted source, a screenshot or a failed step.
 - **Honesty failures start at 7.** Any place where the deliverable presents an assumption as data, or bends the standard case to hit the target, scores 7 or higher.
+- **A headline built on the plan's own untested fixes starts at 7.** The same goes for a length the ask named and the deliverable breaks.
 - **Constraint breaches start at 7.** Going over the budget, hours, headcount or a deadline.
 - **Fix line: 5.** Fix everything at 5 or above. Below 5 becomes a follow-up.
 - Two findings with one cause get one score.

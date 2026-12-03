@@ -15,6 +15,8 @@ You get the brief, `loop/contract.json`, `loop/numbers.json`, `loop/sources.md`,
 - Delay the main dependency by 4 weeks. What happens to the target?
 - Cut the best-performing channel's conversion rate by 30%.
 - Assume the founder has 30% fewer hours.
+- Strip out the deliverable's own proposed fixes (new hires, reassignments, spend, swarming). Does the headline number still hold? If the headline depends on them, that's a 7+: the forecast must be the plan of record, with the fixes shown as options.
+- Is it the length the reader needs? Name every section the reader wouldn't miss, and any requested length it breaks.
 
 Is each outcome covered by the plan's scenarios and leading indicators?
 
