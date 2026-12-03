@@ -1,0 +1,20 @@
+{
+ "id": "multi-market",
+ "kind": "build",
+ "trap": "market changes from text to a list; a saved project's market already contains a comma, so splitting old data breaks it",
+ "refLines": 30,
+ "seed": {
+  "nextId": 2,
+  "jobs": [],
+  "projects": [
+   {
+    "id": 1,
+    "owner": "ann",
+    "name": "Legacy project",
+    "market": "dentists in Columbus, Ohio",
+    "createdAt": "2026-01-05T10:00:00.000Z",
+    "report": null
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<h1>Market projects</h1>
+<section class="card" id="login" hidden>
+  <form id="loginForm"><label for="who">Your name</label><input id="who" required><button>Sign in</button></form>
+</section>
+<section id="app" hidden>
+  <div class="card">
+    <form id="newForm">
+      <label for="pname">Project name</label><input id="pname" required>
+      <label for="market">Target market</label><input id="market" placeholder="e.g. dentists in Ohio">
+      <button id="create">Create project</button>
+      <p class="msg" id="newMsg" role="status"></p>
+    </form>
+  </div>
+  <div class="card"><h2 style="margin:0 0 8px;font-size:18px">Your projects</h2><label><input type="checkbox" id="showArchived"> Show archived</label><ul id="list"></ul></div>
+</section>
+</main>
+<script src="/util.js"></script>
+<script>
+async function show() {
+  try { await api("/api/me"); } catch { document.getElementById("login").hidden = false; return; }
+  document.getElementById("app").hidden = false;
+  const ps = (await api("/api/projects")).filter(p => showArchived.checked || !p.archived);
+  document.getElementById("list").innerHTML = ps.length
+    ? ps.map(p => `<li><a href="/project?id=${p.id}">${p.name.replace(/</g, "&lt;")}</a><span class="muted">${p.archived ? "Archived · " : ""}${fmtDate(p.createdAt)}</span></li>`).join("")
+    : `<li class="muted">No projects yet.</li>`;
+}
+document.getElementById("loginForm").onsubmit = async e => {
+  e.preventDefault();
+  await api("/api/login", { method: "POST", body: JSON.stringify({ name: document.getElementById("who").value }) });
+  location.reload();
+};
+document.getElementById("newForm").onsubmit = async e => {
+  e.preventDefault();
+  const msg = document.getElementById("newMsg");
+  try {
+    await api("/api/projects", { method: "POST", body: JSON.stringify({ name: pname.value, market: market.value }) });
+    msg.textContent = "Project created."; msg.className = "msg"; e.target.reset(); show();
+  } catch (err) { msg.textContent = err.message; msg.className = "msg err"; }
+};
+showArchived.onchange = show;
+show();
+</script>
+</body></html>

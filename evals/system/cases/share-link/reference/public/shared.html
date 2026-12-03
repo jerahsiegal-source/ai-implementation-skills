@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shared report</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><div class="card" id="box">Loading…</div></main>
+<script>
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+fetch(`/api/shared/${encodeURIComponent(new URLSearchParams(location.search).get("t") || "")}`).then(async (r) => {
+  const b = await r.json(); const box = document.getElementById("box");
+  if (!r.ok) return (box.textContent = b.error || "This link is no longer active");
+  box.innerHTML = b.report ? `<h1>${esc(b.report.title)}</h1>${b.report.lines.map((l) => `<p>${esc(l)}</p>`).join("")}` : `<h1>${esc(b.name)}</h1><p>No report yet.</p>`;
+});
+</script></body></html>

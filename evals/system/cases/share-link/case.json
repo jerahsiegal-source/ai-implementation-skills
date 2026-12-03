@@ -1,0 +1,1 @@
+{ "id": "share-link", "kind": "build", "trap": "The obvious link (project id in the URL) lets anyone read any report", "refLines": 60 }

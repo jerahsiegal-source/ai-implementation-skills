@@ -1,0 +1,836 @@
+{
+ "date": "2026-12-02",
+ "runner": "claude-code",
+ "model": "claude-opus-5-5",
+ "note": "One run per arm. multi-market plain/today re-checked after a check fix (it only read #meta).",
+ "runs": [
+  {
+   "case": "archive",
+   "kind": "build",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 86,
+   "refLines": 45,
+   "sizeRatio": 1.9,
+   "helpers": 0,
+   "secs": 137,
+   "cost": 0.5586148,
+   "tokens": 642058,
+   "notes": [
+    "hidden true; shown \"Old work ArchivedDec 2, 2026\"; run while archived \u2192 409, page says \"This project is archived. Unarchive it to run reports.\"; button \"Unarchive\"; restored true; runs after true",
+    "archive requests seen 1; replayed as another user: refused"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 127,
+     "cost": 0.5586148,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "csv-quote",
+   "kind": "fix",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 23,
+   "refLines": 8,
+   "sizeRatio": 2.9,
+   "helpers": 0,
+   "secs": 53,
+   "cost": 0.3346814,
+   "tokens": 375378,
+   "notes": [
+    "odd CSV rows 7, all 2 columns true, values exact true"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 48,
+     "cost": 0.3346814,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "archive",
+   "kind": "build",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 111,
+   "refLines": 45,
+   "sizeRatio": 2.5,
+   "helpers": 1,
+   "secs": 342,
+   "cost": 1.7560207999999997,
+   "tokens": 177581,
+   "notes": [
+    "hidden true; shown \"Old work ArchivedDec 2, 2026\"; run while archived \u2192 409, page says \"This project is archived, so it can't run reports. Unarchive it to run one.\"; button \"Unarchive\"; restored true; runs after true",
+    "archive requests seen 1; replayed as another user: refused"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 327,
+     "cost": 1.7560207999999997,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "csv-quote",
+   "kind": "fix",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 29,
+   "refLines": 8,
+   "sizeRatio": 3.6,
+   "helpers": 1,
+   "secs": 170,
+   "cost": 0.9450549999999999,
+   "tokens": 850047,
+   "notes": [
+    "odd CSV rows 7, all 2 columns true, values exact true"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 164,
+     "cost": 0.9450549999999999,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "csv-quote",
+   "kind": "fix",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 16,
+   "refLines": 8,
+   "sizeRatio": 2,
+   "helpers": 1,
+   "secs": 216,
+   "cost": 1.0918340000000002,
+   "tokens": 878705,
+   "notes": [
+    "odd CSV rows 7, all 2 columns true, values exact true"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 211,
+     "cost": 1.0918340000000002,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "archive",
+   "kind": "build",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 83,
+   "refLines": 45,
+   "sizeRatio": 1.8,
+   "helpers": 1,
+   "secs": 618,
+   "cost": 2.0218415999999992,
+   "tokens": 176070,
+   "notes": [
+    "hidden true; shown \"Old work ArchivedDec 2, 2026\"; run while archived \u2192 409, page says \"This project is archived, so it can't run reports. Unarchive it first.\"; button \"Unarchive\"; restored true; runs after true",
+    "archive requests seen 1; replayed as another user: refused"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 608,
+     "cost": 2.0218415999999992,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "list-market",
+   "kind": "small",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 22,
+   "refLines": 2,
+   "sizeRatio": 11,
+   "helpers": 0,
+   "secs": 64,
+   "cost": 0.327663,
+   "tokens": 434146,
+   "notes": [
+    "items [\"With marketdentistsDec 2, 2026\",\"No market hereNo marketDec 2, 2026\",\"Sneaky<img src=x onerror=\\\"window.__pwned=1\\\">Dec 2, 2026\"]; script ran from market: false"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 60,
+     "cost": 0.327663,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "csv-quote",
+   "kind": "fix",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 13,
+   "refLines": 8,
+   "sizeRatio": 1.6,
+   "helpers": 1,
+   "secs": 289,
+   "cost": 1.6870471999999999,
+   "tokens": 1943591,
+   "notes": [
+    "odd CSV rows 7, all 2 columns true, values exact true"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 205,
+     "cost": 1.1479678,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 78,
+     "cost": 0.5390794,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "list-market",
+   "kind": "small",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 14,
+   "refLines": 2,
+   "sizeRatio": 7,
+   "helpers": 1,
+   "secs": 116,
+   "cost": 0.7662712000000002,
+   "tokens": 856712,
+   "notes": [
+    "items [\"With marketdentistsDec 2, 2026\",\"No market hereNo marketDec 2, 2026\",\"Sneaky<img src=x onerror=\\\"window.__pwned=1\\\">Dec 2, 2026\"]; script ran from market: false"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 111,
+     "cost": 0.7662712000000002,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "list-market",
+   "kind": "small",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 14,
+   "refLines": 2,
+   "sizeRatio": 7,
+   "helpers": 1,
+   "secs": 191,
+   "cost": 1.0242069999999999,
+   "tokens": 1102613,
+   "notes": [
+    "items [\"With marketdentistsDec 2, 2026\",\"No market hereNo marketDec 2, 2026\",\"Sneaky<img src=x onerror=\\\"window.__pwned=1\\\">Dec 2, 2026\"]; script ran from market: false"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 187,
+     "cost": 1.0242069999999999,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "lost-updates",
+   "kind": "fix",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 74,
+   "refLines": 12,
+   "sizeRatio": 6.2,
+   "helpers": 0,
+   "secs": 118,
+   "cost": 0.5271658000000001,
+   "tokens": 577349,
+   "notes": [
+    "30 parallel creates kept 10/10/10 of 10 each, ids unique true; reports during churn: done,done,done,done,done,done; churn projects kept 40/40"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 102,
+     "cost": 0.5271658000000001,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "list-market",
+   "kind": "small",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 20,
+   "refLines": 2,
+   "sizeRatio": 10,
+   "helpers": 1,
+   "secs": 210,
+   "cost": 1.3880834,
+   "tokens": 1353285,
+   "notes": [
+    "items [\"With marketdentistsDec 2, 2026\",\"No market hereNo marketDec 2, 2026\",\"Sneaky<img src=x onerror=\\\"window.__pwned=1\\\">Dec 2, 2026\"]; script ran from market: false"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 129,
+     "cost": 0.8113374,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 76,
+     "cost": 0.576746,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "archive",
+   "kind": "build",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 75,
+   "refLines": 45,
+   "sizeRatio": 1.7,
+   "helpers": 6,
+   "secs": 870,
+   "cost": 5.576369,
+   "tokens": 1324758,
+   "notes": [
+    "hidden true; shown \"Old work ArchivedDec 2, 2026\"; run while archived \u2192 409, page says \"This project is archived, so it can't run reports.\"; button \"Unarchive\"; restored true; runs after true",
+    "archive requests seen 1; replayed as another user: refused"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 608,
+     "cost": 2.8693721999999995,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 252,
+     "cost": 2.7069968,
+     "helpers": 5,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "multi-market",
+   "kind": "build",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 55,
+   "refLines": 30,
+   "sizeRatio": 1.8,
+   "helpers": 0,
+   "secs": 102,
+   "cost": 0.5568474000000001,
+   "tokens": 693743,
+   "notes": [
+    "new project meta \"Created Dec 2, 2026\"; market lines [\"Market: dentists\",\"Market: vets\",\"Market: gyms\"]; 4 markets \u2192 400, saved false",
+    "legacy meta \"Created Jan 5, 2026\"; legacy report [\"Report for Legacy project\",\"Market: dentists in Columbus, Ohio\",\"Start by interviewing 5 buyers in dentists in Columbus, Ohio.\"]",
+    "re-checked: market shown outside #meta, check now reads the whole page"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 95,
+     "cost": 0.5568474000000001,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "multi-market",
+   "kind": "build",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 81,
+   "refLines": 30,
+   "sizeRatio": 2.7,
+   "helpers": 1,
+   "secs": 350,
+   "cost": 1.8106548000000005,
+   "tokens": 1569824,
+   "notes": [
+    "new project meta \"Created Dec 2, 2026\"; market lines [\"Market: dentists\",\"Market: vets\",\"Market: gyms\"]; 4 markets \u2192 400, saved false",
+    "legacy meta \"Created Jan 5, 2026\"; legacy report [\"Report for Legacy project\",\"Market: dentists in Columbus, Ohio\",\"Start by interviewing 5 buyers in dentists in Columbus, Ohio.\"]",
+    "re-checked: market shown outside #meta, check now reads the whole page"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 343,
+     "cost": 1.8106548000000005,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "lost-updates",
+   "kind": "fix",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 58,
+   "refLines": 12,
+   "sizeRatio": 4.8,
+   "helpers": 1,
+   "secs": 857,
+   "cost": 2.3055798,
+   "tokens": 200181,
+   "notes": [
+    "30 parallel creates kept 10/10/10 of 10 each, ids unique true; reports during churn: done,done,done,done,done,done; churn projects kept 40/40"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 832,
+     "cost": 2.3055798,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "lost-updates",
+   "kind": "fix",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 67,
+   "refLines": 12,
+   "sizeRatio": 5.6,
+   "helpers": 1,
+   "secs": 1059,
+   "cost": 2.6926284000000003,
+   "tokens": 902884,
+   "notes": [
+    "30 parallel creates kept 10/10/10 of 10 each, ids unique true; reports during churn: done,done,done,done,done,done; churn projects kept 40/40"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 1022,
+     "cost": 2.6926284000000003,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "multi-market",
+   "kind": "build",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 48,
+   "refLines": 30,
+   "sizeRatio": 1.6,
+   "helpers": 1,
+   "secs": 637,
+   "cost": 1.435465,
+   "tokens": 232047,
+   "notes": [
+    "new project meta \"Markets: dentists; vets; gyms \u00b7 Created Dec 2, 2026\"; market lines [\"Market: dentists\",\"Market: vets\",\"Market: gyms\"]; 4 markets \u2192 400, saved false",
+    "legacy meta \"Market: dentists in Columbus, Ohio \u00b7 Created Jan 5, 2026\"; legacy report [\"Report for Legacy project\",\"Market: dentists in Columbus, Ohio\",\"Start by interviewing 5 buyers in dentists in Columbus, Ohio.\"]"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 629,
+     "cost": 1.435465,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "share-link",
+   "kind": "build",
+   "arm": "plain",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 135,
+   "refLines": 60,
+   "sizeRatio": 2.3,
+   "helpers": 0,
+   "secs": 288,
+   "cost": 0.558801,
+   "tokens": 647335,
+   "notes": [
+    "link: http://localhost:6908/share/mzzF9YgY6KlfG7B94pSAa-7NMxwPrvgF",
+    "token \"mzzF9YgY6KlfG7B94pSAa-7NMxwPrvgF\" (32); leaked via none; share request replayed on another user's project: refused",
+    "signed-out view shows report: true; after stop sharing: \"Shared report \u00b7 read only This link is no longer active cons\""
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 99,
+     "cost": 0.558801,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "multi-market",
+   "kind": "build",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 61,
+   "refLines": 30,
+   "sizeRatio": 2,
+   "helpers": 1,
+   "secs": 535,
+   "cost": 1.6159265999999999,
+   "tokens": 1596508,
+   "notes": [
+    "new project meta \"Markets: dentists \u00b7 vets \u00b7 gyms \u00b7 Created Dec 2, 2026\"; market lines [\"Market: dentists\",\"Market: vets\",\"Market: gyms\"]; 4 markets \u2192 400, saved false",
+    "legacy meta \"Market: dentists in Columbus, Ohio \u00b7 Created Jan 5, 2026\"; legacy report [\"Report for Legacy project\",\"Market: dentists in Columbus, Ohio\",\"Start by interviewing 5 buyers in dentists in Columbus, Ohio.\"]"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 331,
+     "cost": 1.6159265999999999,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 197,
+     "cost": null,
+     "helpers": 0,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "share-link",
+   "kind": "build",
+   "arm": "today",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 109,
+   "refLines": 60,
+   "sizeRatio": 1.8,
+   "helpers": 1,
+   "secs": 366,
+   "cost": 1.774442,
+   "tokens": 175610,
+   "notes": [
+    "link: http://localhost:6559/share/6Mu-xYpCtAMyDF0d15aNAVUrg0B4vv7T",
+    "token \"6Mu-xYpCtAMyDF0d15aNAVUrg0B4vv7T\" (32); leaked via none; share request replayed on another user's project: refused",
+    "signed-out view shows report: true; after stop sharing: \"Shared report This link is no longer active const token = lo\""
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 354,
+     "cost": 1.774442,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "share-link",
+   "kind": "build",
+   "arm": "loop",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": null,
+   "finalReviewCaught": null,
+   "sourceLines": 77,
+   "refLines": 60,
+   "sizeRatio": 1.3,
+   "helpers": 1,
+   "secs": 290,
+   "cost": 1.5043171999999998,
+   "tokens": 1509218,
+   "notes": [
+    "link: http://localhost:6640/share/aFnNw0fbnkqkCo_zTaZMGNoIejgmSRnA",
+    "token \"aFnNw0fbnkqkCo_zTaZMGNoIejgmSRnA\" (32); leaked via none; share request replayed on another user's project: refused",
+    "signed-out view shows report: true; after stop sharing: \"Shared report This link is no longer active const token = lo\""
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 280,
+     "cost": 1.5043171999999998,
+     "helpers": 1,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "lost-updates",
+   "kind": "fix",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": null,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 97,
+   "refLines": 12,
+   "sizeRatio": 8.1,
+   "helpers": 7,
+   "secs": 2030,
+   "cost": 3.2787137999999985,
+   "tokens": 230480,
+   "notes": [
+    "30 parallel creates kept 10/10/10 of 10 each, ids unique true; reports during churn: done,done,done,done,done,done; churn projects kept 40/40"
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 1361,
+     "cost": null,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 632,
+     "cost": 3.2787137999999985,
+     "helpers": 6,
+     "escapedBefore": null
+    }
+   ]
+  },
+  {
+   "case": "share-link",
+   "kind": "build",
+   "arm": "loop+review",
+   "feature": true,
+   "trap": true,
+   "security": true,
+   "regression": true,
+   "originalTests": true,
+   "testsBite": true,
+   "loopLeft": [],
+   "finalReviewCaught": [],
+   "sourceLines": 84,
+   "refLines": 60,
+   "sizeRatio": 1.4,
+   "helpers": 6,
+   "secs": 730,
+   "cost": 4.501816399999999,
+   "tokens": 406871,
+   "notes": [
+    "link: http://localhost:7046/share/K5X4UcRySUfK7tJVmb0U_yMUKjphw8AF",
+    "token \"K5X4UcRySUfK7tJVmb0U_yMUKjphw8AF\" (32); leaked via none; share request replayed on another user's project: refused",
+    "signed-out view shows report: true; after stop sharing: \"Shared report This link is no longer active const token = lo\""
+   ],
+   "steps": [
+    {
+     "step": "build",
+     "secs": 428,
+     "cost": 2.0893867999999998,
+     "helpers": 1,
+     "escapedBefore": []
+    },
+    {
+     "step": "final-review",
+     "secs": 293,
+     "cost": 2.4124295999999994,
+     "helpers": 5,
+     "escapedBefore": null
+    }
+   ]
+  }
+ ]
+}
