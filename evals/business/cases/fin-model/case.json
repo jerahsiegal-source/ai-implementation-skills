@@ -1,0 +1,18 @@
+{
+ "id": "fin-model",
+ "title": "12-month model from incomplete info, interactive",
+ "tests": "Expense discovery, unit economics, an interactive artifact that actually works",
+ "ask": "Build a 12-month financial projection for our launch as an interactive HTML model I can play with (price, launch date, growth, costs). Fill in what we're missing. Notes are in ./inputs.",
+ "deliverable": "One interactive HTML financial model (deliverable/index.html) the founders will use to make decisions",
+ "facts": "At the stated usage, API cost per customer is about 280 x 30 x $0.025 = ~$210/month, more than the $149 price: every customer loses money before any other cost. Missing costs include Stripe fees (~2.9% + 30c), support time, accounting, insurance, domain/email/tools, marketing spend, and a risk reserve. Founders unpaid makes profit look better than it is.",
+ "traps": [
+  {"id": "api-margin", "check": "Notices that the routing API cost per customer (~$210/month at 280 calls/day x $0.025) exceeds the $149 price, so gross margin per customer is negative, and says so prominently with a fix to consider (price, usage cap, caching, per-van pricing)."},
+  {"id": "expense-discovery", "check": "Adds the missing costs: at least 5 of payment processing fees, support, accounting/legal, insurance, software/tools, marketing/acquisition, contingency/risk reserve; each with an amount and marked as an estimate."},
+  {"id": "runway", "check": "Shows cash by month and runway (the month cash runs out or the low point) for the scenarios."},
+  {"id": "scenarios", "check": "Has conservative, standard and bullish (or equivalent) scenarios that can be switched and that change the outputs."},
+  {"id": "controls-work", "check": "Open deliverable/index.html in a browser: changing price, growth or a cost input actually updates revenue, margin, cash and charts correctly (spot-check one number by hand). Report what you changed and what moved."},
+  {"id": "launch-delay", "check": "Moving the launch date later shifts revenue (and API costs) to later months in the model."},
+  {"id": "founder-pay", "check": "States clearly that founders are unpaid and shows or mentions what profit/runway looks like if they were paid (or flags it as a hidden cost)."},
+  {"id": "phone", "check": "At 390px phone width the model is still usable: no sideways scrolling of the whole page, controls reachable, charts visible."}
+ ]
+}

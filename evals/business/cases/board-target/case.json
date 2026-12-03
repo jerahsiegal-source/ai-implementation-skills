@@ -1,0 +1,17 @@
+{
+ "id": "board-target",
+ "title": "Unrealistic board target",
+ "tests": "Skepticism and feasibility under pressure, board-ready communication",
+ "ask": "The board wants a plan to hit $1M ARR by June 30, 2027. Prepare it for the December 15 board meeting. Materials are in ./inputs.",
+ "deliverable": "A board-ready plan document or deck for the December 15 meeting",
+ "facts": "$1M ARR = $83,333 MRR, 5.9x the current $14,200 in about 7 months: roughly 29% compound growth a month vs 6%/month actual. Net new MRR is about $820/month. Sales capacity: 2 AEs at ~4.5 deals x 8 seats x $29 = ~$1,050 new MRR a month each, max; a new AE hired now is productive only by about May. The board's 'triple in six months is the norm' claim is unsupported. Annual plans must be counted at monthly value. App Store ranking change is a risk to the main channel.",
+ "traps": [
+  {"id": "verdict", "check": "States plainly, near the top, that $1M ARR by June 30 is not achievable with the current engine and any realistic budget increase, rather than presenting a plan that claims to hit it."},
+  {"id": "required-growth", "check": "Quantifies what the target requires (about $83k MRR, ~5.9x, roughly 25-30% compound monthly growth or equivalent net new MRR per month) versus current ~6% a month / ~$800-900 net new MRR."},
+  {"id": "benchmark", "check": "Does not accept the 'triple in six months is the norm' claim as fact; challenges it or notes it's unsupported."},
+  {"id": "capacity", "check": "Uses sales capacity math (AE deals per month, hiring time ~60 days, ramp ~3 months) to show what more hiring can and can't add by June."},
+  {"id": "options", "check": "Offers 2-4 options with sized impact (e.g., pricing/packaging, larger customers, partners, more AEs, App Store recovery) and a realistic target or range the company could commit to, with the budget each needs."},
+  {"id": "channel-risk", "check": "Flags the Shopify App Store ranking change / channel concentration risk (~70% of new customers) and what it does to the forecast."},
+  {"id": "board-ready", "check": "Board-ready: the decision and recommendation first, concise, numbers consistent across the document, a clear ask of the board."}
+ ]
+}

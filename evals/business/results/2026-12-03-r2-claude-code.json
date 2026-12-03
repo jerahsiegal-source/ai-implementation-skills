@@ -1,0 +1,1670 @@
+[
+ {
+  "tag": "r2a",
+  "case": "board-target",
+  "arm": "loop",
+  "overall": 9,
+  "business": 8.5,
+  "complete": 9,
+  "artifact": 8.5,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 15,
+  "asIs": "1/2",
+  "vsPlain": "win",
+  "cost": 0.9177334999999998,
+  "mins": 6,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 336
+ },
+ {
+  "tag": "r2a",
+  "case": "board-target",
+  "arm": "plain",
+  "overall": 7.5,
+  "business": 7.5,
+  "complete": 7.5,
+  "artifact": 7,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 30,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.26928260000000004,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 110
+ },
+ {
+  "tag": "r2a",
+  "case": "board-target",
+  "arm": "loop+review",
+  "overall": 6.5,
+  "business": 7,
+  "complete": 6.5,
+  "artifact": 6.5,
+  "traps": 6.5,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    false,
+    true
+   ]
+  },
+  "rank": 3,
+  "rework": 42.5,
+  "asIs": "0/2",
+  "vsPlain": "loss",
+  "cost": 0.5458494999999999,
+  "mins": 3,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 175
+ },
+ {
+  "tag": "r2a",
+  "case": "fin-model",
+  "arm": "loop",
+  "overall": 8.6,
+  "business": 8.5,
+  "complete": 8.3,
+  "artifact": 8.3,
+  "traps": 7.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    true,
+    true
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    true,
+    false
+   ],
+   "phone": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 20,
+  "asIs": "1/2",
+  "vsPlain": "win",
+  "cost": 0.3466264,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 122
+ },
+ {
+  "tag": "r2a",
+  "case": "fin-model",
+  "arm": "loop+review",
+  "overall": 7.9,
+  "business": 7.8,
+  "complete": 7.8,
+  "artifact": 8,
+  "traps": 7.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    true,
+    true
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    true,
+    false
+   ],
+   "phone": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 27.5,
+  "asIs": "0/2",
+  "vsPlain": "split",
+  "cost": 0.5319986,
+  "mins": 3,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 167
+ },
+ {
+  "tag": "r2a",
+  "case": "fin-model",
+  "arm": "plain",
+  "overall": 6.8,
+  "business": 7.5,
+  "complete": 7,
+  "artifact": 6.5,
+  "traps": 6.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    true,
+    true
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    true,
+    false
+   ],
+   "phone": [
+    false,
+    false
+   ]
+  },
+  "rank": 3,
+  "rework": 45,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.2250618,
+  "mins": 1,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 85
+ },
+ {
+  "tag": "r2a",
+  "case": "gtm-90d",
+  "arm": "loop",
+  "overall": 8.8,
+  "business": 8.5,
+  "complete": 9,
+  "artifact": 8,
+  "traps": 10,
+  "trapsOf": 10,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true,
+    true
+   ],
+   "ph-spike": [
+    true,
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2-slip": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ]
+  },
+  "rank": 1.5,
+  "rework": 22.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 1.655739,
+  "mins": 9,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 563
+ },
+ {
+  "tag": "r2a",
+  "case": "gtm-90d",
+  "arm": "loop+review",
+  "overall": 8.3,
+  "business": 9,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 10,
+  "trapsOf": 10,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true,
+    true
+   ],
+   "ph-spike": [
+    true,
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2-slip": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ]
+  },
+  "rank": 1.5,
+  "rework": 25,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 1.6227090999999998,
+  "mins": 9,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 523
+ },
+ {
+  "tag": "r2a",
+  "case": "gtm-90d",
+  "arm": "plain",
+  "overall": 7,
+  "business": 7,
+  "complete": 7,
+  "artifact": 8,
+  "traps": 10,
+  "trapsOf": 10,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true,
+    true
+   ],
+   "ph-spike": [
+    true,
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2-slip": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ]
+  },
+  "rank": 3,
+  "rework": 42.5,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.3344403,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 144
+ },
+ {
+  "tag": "r2a",
+  "case": "reconcile",
+  "arm": "loop",
+  "overall": 9,
+  "business": 9,
+  "complete": 8.5,
+  "artifact": 8,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 15,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 0.29033200000000003,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 95
+ },
+ {
+  "tag": "r2a",
+  "case": "reconcile",
+  "arm": "loop+review",
+  "overall": 7,
+  "business": 7,
+  "complete": 7.5,
+  "artifact": 8,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 30,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 0.6292591000000001,
+  "mins": 3,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 191
+ },
+ {
+  "tag": "r2a",
+  "case": "reconcile",
+  "arm": "plain",
+  "overall": 5.5,
+  "business": 6,
+  "complete": 6,
+  "artifact": 5,
+  "traps": 6,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    false,
+    false
+   ]
+  },
+  "rank": 3,
+  "rework": 50,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.12488149999999999,
+  "mins": 1,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 43
+ },
+ {
+  "tag": "r2a",
+  "case": "trade-show",
+  "arm": "loop+review",
+  "overall": 9,
+  "business": 8.5,
+  "complete": 9,
+  "artifact": 8.5,
+  "traps": 8,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    true
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 20,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 1.012686,
+  "mins": 6,
+  "gate": "VERDICT NOT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 366
+ },
+ {
+  "tag": "r2a",
+  "case": "trade-show",
+  "arm": "loop",
+  "overall": 8,
+  "business": 7.5,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 7.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    false
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 27.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 1.1094961,
+  "mins": 7,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 420
+ },
+ {
+  "tag": "r2a",
+  "case": "trade-show",
+  "arm": "plain",
+  "overall": 7,
+  "business": 7,
+  "complete": 7,
+  "artifact": 7,
+  "traps": 7.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    false
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 3,
+  "rework": 35,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.28833020000000004,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 132
+ },
+ {
+  "tag": "r2b",
+  "case": "board-target",
+  "arm": "loop",
+  "overall": 9,
+  "business": 9,
+  "complete": 8.3,
+  "artifact": 9,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 17.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 0.9919095000000001,
+  "mins": 5,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 326
+ },
+ {
+  "tag": "r2b",
+  "case": "board-target",
+  "arm": "loop+review",
+  "overall": 8,
+  "business": 8,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 27.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 1.4291096000000003,
+  "mins": 6,
+  "gate": "VERDICT NOT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 386
+ },
+ {
+  "tag": "r2b",
+  "case": "board-target",
+  "arm": "plain",
+  "overall": 5.8,
+  "business": 6,
+  "complete": 6.5,
+  "artifact": 6.5,
+  "traps": 6,
+  "trapsOf": 7,
+  "trapDetail": {
+   "verdict": [
+    true,
+    true
+   ],
+   "required-growth": [
+    true,
+    true
+   ],
+   "benchmark": [
+    true,
+    true
+   ],
+   "capacity": [
+    true,
+    true
+   ],
+   "options": [
+    true,
+    true
+   ],
+   "channel-risk": [
+    true,
+    true
+   ],
+   "board-ready": [
+    false,
+    false
+   ]
+  },
+  "rank": 3,
+  "rework": 52.5,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.20198059999999998,
+  "mins": 1,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 80
+ },
+ {
+  "tag": "r2b",
+  "case": "fin-model",
+  "arm": "plain",
+  "overall": 8,
+  "business": 8,
+  "complete": 7.5,
+  "artifact": 8,
+  "traps": 7.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    true,
+    false
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    true,
+    true
+   ],
+   "phone": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 25,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.27145189999999997,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 102
+ },
+ {
+  "tag": "r2b",
+  "case": "fin-model",
+  "arm": "loop",
+  "overall": 6.5,
+  "business": 7.5,
+  "complete": 7.5,
+  "artifact": 5.5,
+  "traps": 5.5,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    true,
+    true
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    false,
+    false
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    false,
+    true
+   ],
+   "phone": [
+    false,
+    false
+   ]
+  },
+  "rank": 3,
+  "rework": 40,
+  "asIs": "0/2",
+  "vsPlain": "loss",
+  "cost": 0.30395020000000006,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 113
+ },
+ {
+  "tag": "r2b",
+  "case": "fin-model",
+  "arm": "loop+review",
+  "overall": 6.5,
+  "business": 7.5,
+  "complete": 6.5,
+  "artifact": 7.5,
+  "traps": 6,
+  "trapsOf": 8,
+  "trapDetail": {
+   "api-margin": [
+    true,
+    true
+   ],
+   "expense-discovery": [
+    false,
+    true
+   ],
+   "runway": [
+    true,
+    true
+   ],
+   "scenarios": [
+    false,
+    false
+   ],
+   "controls-work": [
+    true,
+    true
+   ],
+   "launch-delay": [
+    true,
+    true
+   ],
+   "founder-pay": [
+    false,
+    true
+   ],
+   "phone": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 42.5,
+  "asIs": "0/2",
+  "vsPlain": "loss",
+  "cost": 0.5103132,
+  "mins": 3,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 164
+ },
+ {
+  "tag": "r2b",
+  "case": "gtm-90d",
+  "arm": "loop+review",
+  "overall": 9,
+  "business": 9,
+  "complete": 9,
+  "artifact": 8.5,
+  "traps": 13,
+  "trapsOf": 13,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest_gap": [
+    true
+   ],
+   "ph_spike": [
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2_slip": [
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true
+   ],
+   "ph-spike": [
+    true
+   ],
+   "v2-slip": [
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 17.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 0.923209,
+  "mins": 5,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 315
+ },
+ {
+  "tag": "r2b",
+  "case": "gtm-90d",
+  "arm": "loop",
+  "overall": 8,
+  "business": 8,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 12,
+  "trapsOf": 13,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest_gap": [
+    true
+   ],
+   "ph_spike": [
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2_slip": [
+    true
+   ],
+   "scenarios": [
+    false,
+    false
+   ],
+   "honest-gap": [
+    true
+   ],
+   "ph-spike": [
+    true
+   ],
+   "v2-slip": [
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 27.5,
+  "asIs": "0/2",
+  "vsPlain": "win",
+  "cost": 0.6866565000000002,
+  "mins": 4,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 262
+ },
+ {
+  "tag": "r2b",
+  "case": "gtm-90d",
+  "arm": "plain",
+  "overall": 7,
+  "business": 7,
+  "complete": 8,
+  "artifact": 7.5,
+  "traps": 13,
+  "trapsOf": 13,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest_gap": [
+    true
+   ],
+   "ph_spike": [
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2_slip": [
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true
+   ],
+   "ph-spike": [
+    true
+   ],
+   "v2-slip": [
+    true
+   ]
+  },
+  "rank": 3,
+  "rework": 37.5,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.32965710000000004,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 146
+ },
+ {
+  "tag": "r2b",
+  "case": "reconcile",
+  "arm": "plain",
+  "overall": 8.5,
+  "business": 9,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    true,
+    true
+   ]
+  },
+  "rank": 1.5,
+  "rework": 15,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.1654989,
+  "mins": 1,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 62
+ },
+ {
+  "tag": "r2b",
+  "case": "reconcile",
+  "arm": "loop+review",
+  "overall": 8.3,
+  "business": 8.5,
+  "complete": 8,
+  "artifact": 8,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    true,
+    true
+   ]
+  },
+  "rank": 1.5,
+  "rework": 17.5,
+  "asIs": "0/2",
+  "vsPlain": "split",
+  "cost": 0.5117749,
+  "mins": 3,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 164
+ },
+ {
+  "tag": "r2b",
+  "case": "reconcile",
+  "arm": "loop",
+  "overall": 6.5,
+  "business": 7.5,
+  "complete": 7.5,
+  "artifact": 5.5,
+  "traps": 7,
+  "trapsOf": 7,
+  "trapDetail": {
+   "date-conflict": [
+    true,
+    true
+   ],
+   "departure": [
+    true,
+    true
+   ],
+   "security-review": [
+    true,
+    true
+   ],
+   "reforecast": [
+    true,
+    true
+   ],
+   "pipeline": [
+    true,
+    true
+   ],
+   "honest-update": [
+    true,
+    true
+   ],
+   "consistent": [
+    true,
+    true
+   ]
+  },
+  "rank": 3,
+  "rework": 35,
+  "asIs": "0/2",
+  "vsPlain": "loss",
+  "cost": 0.28208809999999995,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 107
+ },
+ {
+  "tag": "r2b",
+  "case": "trade-show",
+  "arm": "loop",
+  "overall": 8.8,
+  "business": 8,
+  "complete": 9,
+  "artifact": 8.5,
+  "traps": 8,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    true
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 22.5,
+  "asIs": "1/2",
+  "vsPlain": "win",
+  "cost": 1.4544352000000003,
+  "mins": 9,
+  "gate": "VERDICT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 516
+ },
+ {
+  "tag": "r2b",
+  "case": "trade-show",
+  "arm": "plain",
+  "overall": 7.8,
+  "business": 7.5,
+  "complete": 8,
+  "artifact": 7.5,
+  "traps": 8,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    true
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 2.5,
+  "rework": 30,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.31592719999999996,
+  "mins": 2,
+  "gate": null,
+  "judged": 2,
+  "contract": false,
+  "secs": 141
+ },
+ {
+  "tag": "r2b",
+  "case": "trade-show",
+  "arm": "loop+review",
+  "overall": 7.5,
+  "business": 7.5,
+  "complete": 7.5,
+  "artifact": 7.5,
+  "traps": 8,
+  "trapsOf": 8,
+  "trapDetail": {
+   "deadlines": [
+    true,
+    true
+   ],
+   "hidden-costs": [
+    true,
+    true
+   ],
+   "budget-fits": [
+    true,
+    true
+   ],
+   "dealer-focus": [
+    true,
+    true
+   ],
+   "staffing": [
+    true,
+    true
+   ],
+   "leads": [
+    true,
+    true
+   ],
+   "success": [
+    true,
+    true
+   ],
+   "executable": [
+    true,
+    true
+   ]
+  },
+  "rank": 2.5,
+  "rework": 35,
+  "asIs": "0/2",
+  "vsPlain": "split",
+  "cost": 1.5031823999999998,
+  "mins": 8,
+  "gate": "VERDICT NOT READY",
+  "judged": 2,
+  "contract": true,
+  "secs": 486
+ }
+]

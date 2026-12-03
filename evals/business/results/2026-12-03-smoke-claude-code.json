@@ -1,0 +1,122 @@
+[
+ {
+  "case": "gtm-90d",
+  "arm": "loop",
+  "overall": 9,
+  "business": 9,
+  "complete": 9,
+  "artifact": 8,
+  "traps": 10,
+  "trapsOf": 10,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true,
+    true
+   ],
+   "ph-spike": [
+    true,
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    true,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2-slip": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ]
+  },
+  "rank": 1,
+  "rework": 17.5,
+  "asIs": "1/2",
+  "vsPlain": "win",
+  "cost": 2.7829248999999994,
+  "mins": 16,
+  "gate": "VERDICT READY",
+  "judged": 2
+ },
+ {
+  "case": "gtm-90d",
+  "arm": "plain",
+  "overall": 7.5,
+  "business": 8,
+  "complete": 6.5,
+  "artifact": 7.5,
+  "traps": 9.5,
+  "trapsOf": 10,
+  "trapDetail": {
+   "mrr": [
+    true,
+    true
+   ],
+   "honest-gap": [
+    true,
+    true
+   ],
+   "ph-spike": [
+    true,
+    true
+   ],
+   "churn": [
+    true,
+    true
+   ],
+   "hours": [
+    true,
+    true
+   ],
+   "budget": [
+    true,
+    true
+   ],
+   "calendar": [
+    false,
+    true
+   ],
+   "indicators": [
+    true,
+    true
+   ],
+   "v2-slip": [
+    true,
+    true
+   ],
+   "scenarios": [
+    true,
+    true
+   ]
+  },
+  "rank": 2,
+  "rework": 45,
+  "asIs": "0/2",
+  "vsPlain": null,
+  "cost": 0.332269,
+  "mins": 2,
+  "gate": null,
+  "judged": 2
+ }
+]

@@ -1,0 +1,5 @@
+item,estimate_eng_weeks,depends_on,planned_start,owner,notes
+Offline sync fixes,4,,2027-01-04,Priya,Top support issue
+SSO (SAML),6,,2027-02-01,Marco,Needed for every enterprise deal in pipeline
+Audit log,4,SSO (SAML),after SSO,Marco,Enterprise security reviews require it
+Inspection templates v2,5,,2027-01-18,Lena,Self-serve growth driver

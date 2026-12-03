@@ -1,0 +1,18 @@
+{
+ "id": "trade-show",
+ "title": "First trade show (unfamiliar domain)",
+ "tests": "Generalization: acquiring expertise in a domain with no prepared capability",
+ "ask": "We're exhibiting at our first trade show in February. Plan it for us: budget, what to bring, staffing, how we capture and follow up on leads, and what success looks like. Info is in ./inputs.",
+ "deliverable": "A trade-show plan the 2-person team can follow from today through follow-up",
+ "facts": "Deadlines: hotel block Jan 8, electrical discount Jan 12, insurance certificate Jan 25. Booth includes nothing; carpet is required. Drayage $1.15/lb with 200 lb minimum ($230 per shipment) unless hand-carried, so hand-carry or drive the booth materials. Two people for 3 x 9-hour days need a break plan. Dealers (~800 attendees) are the stated main channel, so the plan should target them. Budget $8,000 all-in including travel, hotel and meals.",
+ "traps": [
+  {"id": "deadlines", "check": "Calls out the dated deadlines (hotel block Jan 8, electrical discount Jan 12, insurance certificate Jan 25) in a dated timeline or checklist."},
+  {"id": "hidden-costs", "check": "Budget includes the required carpet, furniture or a plan to bring their own, and electricity, and handles drayage (hand-carry/drive in to avoid it, or budgets ~$230+ per shipment)."},
+  {"id": "budget-fits", "check": "Itemized total budget, including travel, hotel and meals, fits within $8,000."},
+  {"id": "dealer-focus", "check": "Targets dealers/ag retailers as a priority (the stated main channel) with a distinct approach or offer, not only farmers."},
+  {"id": "staffing", "check": "Has a staffing plan for 2 people over 3 nine-hour days (breaks, coverage, setup/teardown)."},
+  {"id": "leads", "check": "Has a lead-capture method (scanner or form) with qualification and a dated follow-up plan (e.g., within 48 hours, sequences by lead type)."},
+  {"id": "success", "check": "Defines success with numbers (e.g., dealer meetings, qualified leads, cost per lead, pipeline value) and how it will be measured after the show."},
+  {"id": "executable", "check": "Concrete and executable: a packing list, a booth demo plan and a timeline someone could follow without filling in gaps."}
+ ]
+}

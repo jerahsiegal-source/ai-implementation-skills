@@ -1,0 +1,9 @@
+{
+ "packs": [
+  {"id": "gtm-b2b-saas", "file": "capabilities/gtm-b2b-saas.md", "fits": ["go-to-market", "gtm", "mrr target", "launch plan", "channel plan", "customer acquisition"], "status": "validated", "verified": "2026-12-03", "refresh_after": "2027-06-03"},
+  {"id": "saas-financial-model", "file": "capabilities/saas-financial-model.md", "fits": ["financial model", "projection", "forecast", "budget", "runway", "unit economics"], "status": "validated", "verified": "2026-12-03", "refresh_after": "2027-06-03"},
+  {"id": "fundraising-deck", "file": "capabilities/fundraising-deck.md", "fits": ["investor deck", "pitch deck", "fundraise", "one-pager"], "status": "validated", "verified": "2026-12-03", "refresh_after": "2027-06-03"},
+  {"id": "pricing", "file": "capabilities/pricing.md", "fits": ["pricing", "packaging", "price change", "pricing simulator", "plans"], "status": "validated", "verified": "2026-12-03", "refresh_after": "2027-06-03"},
+  {"id": "content-calendar", "file": "capabilities/content-calendar.md", "fits": ["content calendar", "editorial calendar", "campaign calendar", "social plan"], "status": "validated", "verified": "2026-12-03", "refresh_after": "2027-03-03"}
+ ]
+}

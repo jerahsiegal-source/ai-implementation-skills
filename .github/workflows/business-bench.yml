@@ -1,0 +1,56 @@
+name: business-bench
+# Long run: plain Claude vs business-loop, judged blind in two orders.
+# Start it from the Actions tab, or add the label "business-bench" to a pull request.
+# Needs a repository secret ANTHROPIC_API_KEY.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      cases:
+        description: "Comma-separated cases (empty = all 5)"
+        required: false
+        default: ""
+      arms:
+        description: "Arms to run"
+        required: false
+        default: "plain,loop"
+jobs:
+  bench:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'business-bench'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Claude Code, Playwright and LibreOffice
+        run: |
+          npm i -g @anthropic-ai/claude-code playwright@1.48.2 && npx playwright install --with-deps chromium
+          sudo apt-get update -qq && sudo apt-get install -y -qq libreoffice-impress libreoffice-calc > /dev/null
+      - name: Run the bench
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          NODE_PATH=$(npm root -g) node evals/business/run.mjs --out "$RUNNER_TEMP/biz" --tag r1 --jobs 3 --arms "${{ inputs.arms || 'plain,loop' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
+      - name: Judge blind, two orders
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: NODE_PATH=$(npm root -g) node evals/business/judge.mjs --runs "$RUNNER_TEMP/biz/r1" --orders 2 --jobs 3
+      - name: Scoreboard
+        if: always()
+        run: node evals/business/score.mjs "$RUNNER_TEMP/biz/r1" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: business-bench
+          path: |
+            ${{ runner.temp }}/biz/r1/runs.json
+            ${{ runner.temp }}/biz/r1/scoreboard.json
+            ${{ runner.temp }}/biz/r1/*/result.json
+            ${{ runner.temp }}/biz/r1/*/transcript-*.jsonl
+            ${{ runner.temp }}/biz/r1/*/work/deliverable/**
+            ${{ runner.temp }}/biz/r1/*/work/loop/**
+            ${{ runner.temp }}/biz/r1/blind-*/**/verdict.json
+            ${{ runner.temp }}/biz/r1/blind-*/key.json
