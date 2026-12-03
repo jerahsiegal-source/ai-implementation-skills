@@ -1,6 +1,6 @@
 ---
 name: business-loop
-description: Turn a business ask (GTM plan, financial model, pricing tool, investor or live deck, content calendar, report, proposal, or an unfamiliar business task) into a finished deliverable that is ready to use, by writing an acceptance contract first, then building, verifying, challenging, rendering and inspecting the real file until every check passes with evidence. Stands alone from a plain request; reads a Business Intent Brief from the strategy skill if one exists. Use for "run the business loop", "build me a GTM plan / financial model / deck and make it solid", "take this business work to done". Not for choosing a direction (strategy) or checking finished work (business-review).
+description: Turn a business ask (GTM plan, financial model, pricing tool, investor or live deck, content calendar, report, proposal, or an unfamiliar business task) into a finished deliverable that is ready to use, by writing an acceptance contract first, then building, verifying, challenging, rendering and inspecting the real file until every check passes with evidence. Stands alone from a plain request; reads a Business Intent Brief from the strategy skill if one exists. Use for "run the business loop", "build me a GTM plan / financial model / deck and make it solid", "take this business work to done". Not for choosing a direction (strategy).
 ---
 
 # Business Loop
@@ -73,10 +73,10 @@ Work through the deliverable one part at a time (a model block, a section, a sli
 
 When the draft is complete, start a **fresh challenger** subagent with [challenger-brief.md](references/challenger-brief.md). Give it the brief, `contract.json`, `numbers.json`, `sources.md` and the deliverable, and nothing about how you built it. It plays the people who will act on the work, recomputes key numbers, attacks the weakest assumptions, runs the delay and overrun cases, and looks for what an expert would expect that's missing. It scores findings 0–10 with [scoring.md](references/scoring.md).
 
-- Fix every finding at **5 or above**. Each real gap also becomes a new contract check (`"added_by": "challenge"`), so it stays fixed and Business Review sees it.
+- Fix every finding at **5 or above**. Each real gap also becomes a new contract check (`"added_by": "challenge"`) so it stays fixed.
 - For a finding you disagree with, record **disagree** with evidence. Findings below 5 become follow-ups.
 - Run another round while any finding at 5+ is open and the last round made progress. Stop when a round finds nothing new at 5+.
-- If you can't start a subagent, do a labelled self-challenge using the same brief, and recommend Business Review in the handoff.
+- If you can't start a subagent, do a labelled self-challenge using the same brief, and recommend an independent check in the handoff.
 
 ## 6. Render and inspect
 
@@ -100,7 +100,7 @@ If it fails, go back to step 4 for the failing checks only.
 
 ## 8. Deliver and learn
 
-1. Write `loop/handoff.md`: where the deliverable is; the verdict in one line (for target work, the gap); passing checks per dimension, with evidence pointers; assumptions to confirm, most sensitive first; decisions, each with a one-line why; what can't be proven until real results come in, and which leading indicator will show it first; follow-ups. **Recommend `business-review`** (`$business-review` in Codex) for investor, lender or customer-facing material, large financial commitments, complex integrated plans, or when any challenge finding scored 7 or more. For routine work, say it isn't needed.
+1. Write `loop/handoff.md`: where the deliverable is; the verdict in one line (for target work, the gap); passing checks per dimension, with evidence pointers; assumptions to confirm, most sensitive first; decisions, each with a one-line why; what can't be proven until real results come in, and which leading indicator will show it first; follow-ups. **Recommend an independent check** for investor, lender or customer-facing material, large financial commitments, complex integrated plans, or when any challenge finding scored 7 or more: a fresh session or another model re-runs `loop/contract.json` with `run-checks.mjs --all`, recomputes the key numbers and opens the file. For routine work, say it isn't needed.
 2. Follow [capability-learning.md](references/capability-learning.md): save lessons privately as candidates, and never promote one on the strength of a single run.
 3. Set `now.md`'s phase to `done`. Reply with the deliverable, the verdict, the pass counts per dimension, anything not done, and the handoff path.
 

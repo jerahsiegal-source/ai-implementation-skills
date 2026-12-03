@@ -1,5 +1,5 @@
 name: business-bench
-# Long run: plain Claude vs business-loop vs loop + business-review, judged blind in two orders.
+# Long run: plain Claude vs business-loop, judged blind in two orders.
 # Start it from the Actions tab, or add the label "business-bench" to a pull request.
 # Needs a repository secret ANTHROPIC_API_KEY.
 on:
@@ -14,7 +14,7 @@ on:
       arms:
         description: "Arms to run"
         required: false
-        default: "plain,loop,loop+review"
+        default: "plain,loop"
 jobs:
   bench:
     if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'business-bench'
@@ -33,7 +33,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          NODE_PATH=$(npm root -g) node evals/business/run.mjs --out "$RUNNER_TEMP/biz" --tag r1 --jobs 3 --arms "${{ inputs.arms || 'plain,loop,loop+review' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
+          NODE_PATH=$(npm root -g) node evals/business/run.mjs --out "$RUNNER_TEMP/biz" --tag r1 --jobs 3 --arms "${{ inputs.arms || 'plain,loop' }}" ${{ inputs.cases && format('--cases {0}', inputs.cases) || '' }}
       - name: Judge blind, two orders
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -30,6 +30,8 @@ Each skill is tested on my own work first. Many of them come with a LinkedIn pos
 | [deslop](skills/deslop) | Removes the patterns that make writing read as AI-generated, flags vague claims with `[NEEDS SPECIFIC]` instead of inventing details, and keeps every fact. Works alone or as the last pass of another writing skill | _LinkedIn post coming_ |
 | [my-voice](skills/my-voice) | Learns how you write from a short interview and your real messages, then drafts emails, texts and posts that sound like you. Your profile stays private on your computer | _LinkedIn post coming_ |
 | [review](skills/review) | Code review that proves the change works for a user: runs the app and records video and screenshots, sends parallel reviewers (correctness, tests, security, user flow, plus your repo's own), scores findings 0–10 and fixes everything at 5 or above. Tailor it per repo with a `REVIEW.md` | _LinkedIn post coming_ |
+| [business-loop](skills/business-loop) | Turns a business ask (GTM plan, financial model, deck, pricing tool, event plan) into a finished deliverable: writes a locked acceptance contract first, traces every number to a source, challenges it with a fresh agent, opens the real file, and stops only when the release gate passes. Beat plain Claude in 8 of 10 blind matchups | _LinkedIn post coming_ |
+| [strategy](skills/strategy) | Optional first step: frames the decision, compares 2–4 real options against your constraints, and writes a one-page `BUSINESS-INTENT.md` for business-loop | _LinkedIn post coming_ |
 
 **The two work as a pair:** Intent Brief defines *what* and *why*, and Work Loop gets it to done. They run in Claude Code and Codex.
 

@@ -9,8 +9,7 @@ Use it when the destination is the open question, for example "Which market shou
 | "Help me figure out which market to pursue." | strategy |
 | "Build me a financial projection." | business-loop |
 | "Set our direction, then make the GTM plan." | strategy → business-loop |
-| "Independently verify this financial model." | business-review |
-| "Our whole 2027 strategy and operating plan." | strategy → business-loop → business-review |
+| "Our whole 2027 strategy and operating plan." | strategy → business-loop |
 
 Install: `~/.claude/skills/strategy/` (Claude Code), `~/.agents/skills/strategy/` (Codex).
 

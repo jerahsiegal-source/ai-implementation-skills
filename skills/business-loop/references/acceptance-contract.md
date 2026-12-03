@@ -1,6 +1,6 @@
 # Acceptance contract
 
-`loop/contract.json` is the test suite for a business deliverable. It is written before substantive work, locked, and only ever added to. Business Review reads the same file.
+`loop/contract.json` is the test suite for a business deliverable. It is written before substantive work, locked, and only ever added to. Anyone checking the work afterwards (you, another model, a reviewer) re-runs the same file.
 
 ## Shape
 

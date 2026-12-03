@@ -1,6 +1,6 @@
 # Business bench
 
-Is `business-loop` (alone, and with `business-review`) better than plain Claude or Codex at real business work? Each case is a realistic ask, with input files and **hidden traps**: the things a careful expert would catch, such as cash revenue counted as MRR, an API cost higher than the price, or an unrealistic board target.
+Is `business-loop` better than plain Claude or Codex at real business work? Each case is a realistic ask, with input files and **hidden traps**: the things a careful expert would catch, such as cash revenue counted as MRR, an API cost higher than the price, or an unrealistic board target.
 
 | Case | Tests |
 |---|---|

@@ -1,8 +1,8 @@
-// Business bench: does business-loop (and loop + business-review) make business work better than plain Claude/Codex?
+// Business bench: does business-loop make business work better than plain Claude/Codex?
 // node evals/business/run.mjs --out <dir> [--cases a,b] [--arms plain,loop,loop+review] [--jobs 3] [--agent claude|codex] [--model m] [--tag r1]
 //   plain        no skills, same ask, same files, same tools
 //   loop         business-loop + business-kit installed; the ask starts with "Run the business loop"
-//   loop+review  the loop, then /business-review as a separate final pass (deliverable snapshot taken between them)
+//   loop+review  parked: needs skills/business-review, which is not in the repo right now
 //   strategy+loop  strategy writes the brief (owner away, so it decides), then the loop
 // Each run gets a fresh folder with ./inputs. Only ./deliverable/ is judged (see judge.mjs).
 import { spawn } from "node:child_process";
@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const out = resolve(opt("--out", "/tmp/business-bench"));
 const cases = opt("--cases", readdirSync(join(here, "cases")).join(",")).split(",").filter(Boolean);
-const arms = opt("--arms", "plain,loop,loop+review").split(",");
+const arms = opt("--arms", "plain,loop").split(",");
 const jobs = Number(opt("--jobs", 3));
 const agent = opt("--agent", "claude");
 const model = opt("--model", "");

@@ -1,6 +1,6 @@
 # Business Loop
 
-Give it a business ask: a GTM plan, a financial model, a pricing tool, a deck, a content calendar, or something it has never seen. It writes the definition of done first, then builds, checks, challenges, renders and opens the real file until every check passes with evidence. It works alone. [Strategy](../strategy) (picking a direction) and [Business Review](../business-review) (independent assurance) are optional.
+Give it a business ask: a GTM plan, a financial model, a pricing tool, a deck, a content calendar, or something it has never seen. It writes the definition of done first, then builds, checks, challenges, renders and opens the real file until every check passes with evidence. It works alone. [Strategy](../strategy) (picking a direction) is optional.
 
 ## How it works
 
