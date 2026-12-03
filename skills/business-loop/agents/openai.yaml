@@ -1,0 +1,5 @@
+interface:
+  display_name: "Business Loop"
+  short_description: "Build business work to a tested, finished deliverable"
+policy:
+  allow_implicit_invocation: false

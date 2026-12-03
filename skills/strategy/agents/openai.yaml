@@ -1,0 +1,5 @@
+interface:
+  display_name: "Strategy"
+  short_description: "Pick the direction and write a Business Intent Brief"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Business Review"
+  short_description: "Independently verify a business deliverable before it ships"
+policy:
+  allow_implicit_invocation: true
