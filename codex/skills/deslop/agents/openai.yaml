@@ -1,0 +1,5 @@
+interface:
+  display_name: "Deslop"
+  short_description: "Edit AI phrasing while preserving facts"
+policy:
+  allow_implicit_invocation: true

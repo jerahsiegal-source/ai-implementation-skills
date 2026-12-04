@@ -1,0 +1,5 @@
+interface:
+  display_name: "Flow UX"
+  short_description: "Walk a flow and rank usability findings"
+policy:
+  allow_implicit_invocation: false

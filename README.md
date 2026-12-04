@@ -96,7 +96,7 @@ How they fit together on a big design job:
 intent-brief  ->  explore (you pick a look)  ->  work-loop builds it with design  ->  visualize the handoff
 ```
 
-All of them are called by name (`/design` in Claude Code, `$design` in Codex). Two exceptions: `deslop` also starts on its own when you ask to humanize or de-slop text, and `visualize` offers itself in one line when an answer runs long ("Want this as a visual page?") and only builds the page if you say yes.
+Invoke named workflows with a slash command in Claude Code or a skill mention such as `$design` in Codex. See the [Codex README](codex/README.md) for my settings and examples of running Work Loop and Business Loop with `/goal`.
 
 <!-- Add one row per skill, e.g.
 | [linkedin-post-drafter](skills/linkedin-post-drafter) | Turns rough notes into a LinkedIn post in your voice | [Post](https://www.linkedin.com/posts/...) |
@@ -104,7 +104,7 @@ All of them are called by name (`/design` in Claude Code, `$design` in Codex). T
 
 ## Install
 
-Clone the repo once, then run the install script. It links every skill into both Claude Code (`~/.claude/skills/`) and Codex (`~/.agents/skills/`, where current Codex looks for personal skills), so they work in all your projects and a `git pull` updates them everywhere.
+Clone the repo once, then run the install script. It links skills into Claude Code (`~/.claude/skills/`) and Codex (`~/.agents/skills/`) for use across projects. Codex uses the matching package under [codex/skills/](codex/skills/) for each public skill. Claude Code uses [skills/](skills/). Both use the shared design and business kits from that directory. Rerun the installer to update existing links from this checkout. Git updates then reach linked installations automatically.
 
 ```bash
 git clone https://github.com/jerahsiegal-source/ai-implementation-skills.git
@@ -113,9 +113,17 @@ cd ai-implementation-skills
 .\install.ps1           # Windows PowerShell
 ```
 
-The design skills must sit next to `design-kit/`, which the script handles. To copy instead of link, use `./install.sh --copy` or `.\install.ps1 -Copy`.
+The installers keep the shared kits alongside their consumers in link and copy modes. To copy, use `./install.sh --copy` or `.\install.ps1 -Copy`. The installer preserves real folders already present. To update an existing copied package, move it to your chosen backup location before reinstalling. For isolated tests set `AI_SKILLS_INSTALL_HOME` to a temporary directory.
+
+On Windows, update selected Codex registrations with `.\install.ps1 -Target Codex -Skills design,explore,flow-ux,design-kit`. Include `business-kit` for a scoped Business Loop install. The command updates this checkout's links and skips real folders and links to other checkouts. In Codex search for the skill by its public name and select the package from this checkout if a similarly named plugin appears.
+
+Chart, Design, Explore, Flow UX, Rate and Skill Review require explicit invocation. Visualize offers a page for substantial text answers and waits for acceptance unless the current request already asks for a visual page. Business Loop, Strategy, My Voice and Deslop can match their documented requests. Existing profiles, history and preferences still use their private directories.
 
 **Claude.ai / Claude app:** zip a skill folder and upload it under Settings, Capabilities, Skills. For design skills, put a copy of `design-kit/` inside the zip.
+
+### Evaluate the Codex packages
+
+The [paired evaluation guide](evals/codex-migration/QUALITY.md) describes the synthetic fixtures, package checks, native Codex runs with and without each skill, and independent browser and blind writing checks.
 
 ### Your personal layer stays private
 
@@ -128,6 +136,7 @@ Every skill folder has a `SKILL.md` with its instructions and a short README wit
 ```
 skills/            one folder per skill (SKILL.md + README + any scripts or templates)
 skills/design-kit/ shared rules and styles the design skills read (not a command)
+codex/skills/      Codex entrypoints, policy and runtime assets
 install.sh / .ps1  link the skills into Claude Code and Codex
 workflows/         longer how-tos and prompts that are not packaged as skills
 posts/             notes and source material behind my LinkedIn posts and videos
