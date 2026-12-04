@@ -1,0 +1,5 @@
+interface:
+  display_name: "Business Loop"
+  short_description: "Ship a verified business deliverable"
+policy:
+  allow_implicit_invocation: true

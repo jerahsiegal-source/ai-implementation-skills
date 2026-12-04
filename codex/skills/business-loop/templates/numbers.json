@@ -1,0 +1,9 @@
+{
+ "numbers": [
+  {"id": "N1", "label": "Target MRR", "value": 10000, "unit": "usd/mo", "source": "brief", "kind": "actual"},
+  {"id": "N2", "label": "Price per seat", "value": 49, "unit": "usd/mo", "source": "S2 pricing page, opened 2026-12-03", "kind": "actual"},
+  {"id": "N3", "label": "Monthly churn", "value": 0.05, "unit": "ratio", "low": 0.03, "high": 0.08, "source": "metrics.csv rows 2-7 average", "kind": "actual"},
+  {"id": "N4", "label": "Trial to paid", "value": 0.12, "unit": "ratio", "low": 0.08, "high": 0.15, "source": "assumption: owner data shows 0.11 on 18 trials; small sample", "kind": "estimate"},
+  {"id": "N5", "label": "Customers needed (standard)", "value": 205, "unit": "customers", "formula": "ceil(N1 / N2)", "scenario": "standard"}
+ ]
+}

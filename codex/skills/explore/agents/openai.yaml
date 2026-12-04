@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explore"
+  short_description: "Research and compare design directions"
+policy:
+  allow_implicit_invocation: false

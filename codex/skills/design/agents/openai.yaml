@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design"
+  short_description: "Apply project brand and visual craft"
+policy:
+  allow_implicit_invocation: false

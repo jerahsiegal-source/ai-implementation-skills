@@ -1,0 +1,5 @@
+interface:
+  display_name: "Visualize"
+  short_description: "Offer or build an interactive HTML summary"
+policy:
+  allow_implicit_invocation: true

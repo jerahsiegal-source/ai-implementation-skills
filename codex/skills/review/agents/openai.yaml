@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review"
+  short_description: "Prove a change works for a user, then fix what matters"
+policy:
+  allow_implicit_invocation: true

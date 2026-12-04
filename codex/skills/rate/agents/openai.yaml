@@ -1,0 +1,5 @@
+interface:
+  display_name: "Rate"
+  short_description: "Record whether work was right first try"
+policy:
+  allow_implicit_invocation: false

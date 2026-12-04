@@ -1,0 +1,5 @@
+interface:
+  display_name: "Strategy"
+  short_description: "Choose a direction and write a business brief"
+policy:
+  allow_implicit_invocation: true
