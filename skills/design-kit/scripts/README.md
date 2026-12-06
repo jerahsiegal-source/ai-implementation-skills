@@ -43,3 +43,7 @@ node test-check-page.mjs --static # without a browser
 ```
 
 `fixtures/clean.html` must pass with no warnings, and `fixtures/slop.html` must trip every check. When you add a check, add its pattern to `slop.html` and its id to the test.
+
+## Social visuals: the visual gate
+
+For LinkedIn images and short videos, use [`visual-gate/`](visual-gate/). Its build script won't write a file that fails a check, and its Stop hook stops an agent from finishing with an unchecked visual.
