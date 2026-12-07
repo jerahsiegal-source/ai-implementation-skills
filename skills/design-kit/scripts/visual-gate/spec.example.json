@@ -1,0 +1,20 @@
+{
+  "name": "Example spec: white 1080x1350 LinkedIn visual. Copy to ~/.ai-skills/personal/visual-spec.json and edit.",
+  "width": 1080,
+  "height": 1350,
+  "fps": 60,
+  "background": "#FFFFFF",
+  "fonts": ["Plus Jakarta Sans"],
+  "minTextPx": 20,
+  "maxWords": 60,
+  "palette": {
+    "neutrals": ["#FFFFFF", "#0F172A", "#334155", "#475569", "#64748B", "#94A3B8", "#CBD5E1", "#F1F5F9"],
+    "accents": ["#059669", "#1D4ED8", "#EA580C", "#7C3AED", "#DB2777"],
+    "tints": ["#ECFDF5", "#EFF6FF", "#FDF2F8", "#BE185D", "#A7F3D0"]
+  },
+  "minAccentColors": 4,
+  "maxAccentColors": 6,
+  "bannedWords": ["seamless", "robust", "comprehensive", "elevate", "unlock", "supercharge", "game-changer", "revolutionize", "leverage"],
+  "motion": { "overshootTolerance": 0.03, "maxOpacityStepPerFrame": 0.5, "endHoldSeconds": 2 },
+  "video": { "minSeconds": 10, "maxSeconds": 15, "minFps": 60 }
+}

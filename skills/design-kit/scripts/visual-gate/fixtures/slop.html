@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>*{margin:0}body{width:1080px;height:1350px;background:#F7F6F2;overflow:hidden}svg{display:block}text{font-family:"Plus Jakarta Sans"}</style></head><body>
+<svg width="1080" height="1350">
+<text x="70" y="120" font-size="56" font-weight="800" fill="#0F172A">Seamless fixture — unlock it</text><text x="70" y="200" font-size="14" fill="#999999">tiny grey caption</text>
+<g id="a"><rect x="70" y="300" width="300" height="80" rx="40" fill="#059669"/><text x="220" y="352" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">Green</text></g>
+<g id="b"><rect x="400" y="300" width="300" height="80" rx="40" fill="#059669"/><text x="550" y="352" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">Blue</text></g>
+<g id="c"><rect x="70" y="420" width="300" height="80" rx="40" fill="#059669"/><text x="220" y="472" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">Orange</text></g>
+<g id="d"><rect x="400" y="420" width="300" height="80" rx="40" fill="#059669"/><text x="550" y="472" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">Violet violet violet violet</text></g>
+</svg>
+<script>
+const out=x=>{x=Math.max(0,Math.min(1,x));const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const gs=['a','b','c','d'].map(id=>document.getElementById(id));
+window.render=t=>gs.forEach((g,i)=>{const k=out((t-1-i*0.5)/0.5);g.setAttribute('opacity',t>1+i*0.5?1:0);g.setAttribute('transform',`translate(${0},${0}) scale(${0.5+0.5*k})`)});
+window.DURATION=8;render(10);
+</script></body></html>
