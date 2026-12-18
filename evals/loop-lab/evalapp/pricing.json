@@ -1,0 +1,24 @@
+{
+  "_note": "USD per 1M tokens. Claude input/output from Anthropic's model table (cached 2026-11-03). cache_read for opus-5-5, fable-5-2 and sonnet-5-5 are the published figures; the other cache rates use Anthropic's standard ratios (cache write 1.25x input, cache read 0.1x input) and are marked 'derived'. Models not listed (for example GPT and Gemini models) show cost as unknown until you add a row here.",
+  "models": {
+    "claude-fable-5-2":  {"input": 8.0,  "output": 40.0, "cache_write": 10.0,  "cache_read": 0.20, "source": "published; cache_write derived"},
+    "claude-fable-5-1":  {"input": 10.0, "output": 50.0, "cache_write": 12.5,  "cache_read": 1.00, "source": "published; cache derived"},
+    "claude-fable-5":    {"input": 10.0, "output": 50.0, "cache_write": 12.5,  "cache_read": 1.00, "source": "published; cache derived"},
+    "claude-opus-5-5":   {"input": 4.0,  "output": 20.0, "cache_write": 5.0,   "cache_read": 0.20, "source": "published; cache_write derived"},
+    "claude-opus-5":     {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50, "source": "published; cache derived"},
+    "claude-opus-4-8":   {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50, "source": "published; cache derived"},
+    "claude-opus-4-7":   {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50, "source": "published; cache derived"},
+    "claude-opus-4-6":   {"input": 5.0,  "output": 25.0, "cache_write": 6.25,  "cache_read": 0.50, "source": "published; cache derived"},
+    "claude-sonnet-5-5": {"input": 2.0,  "output": 10.0, "cache_write": 2.5,   "cache_read": 0.10, "source": "published; cache_write derived"},
+    "claude-sonnet-5":   {"input": 2.0,  "output": 10.0, "cache_write": 2.5,   "cache_read": 0.20, "source": "published; cache derived"},
+    "claude-sonnet-4-6": {"input": 3.0,  "output": 15.0, "cache_write": 3.75,  "cache_read": 0.30, "source": "published; cache derived"},
+    "claude-haiku-5-5":  {"input": 0.10, "output": 0.50, "cache_write": 0.125, "cache_read": 0.01, "source": "published (prompts up to 100K); cache derived"},
+    "claude-haiku-4-5":  {"input": 1.0,  "output": 5.0,  "cache_write": 1.25,  "cache_read": 0.10, "source": "published; cache derived"}
+  },
+  "subscriptions": {
+    "_note": "Fill in to see a run's share of your plan. monthly_usd is what you pay; a run's share is its API-price cost divided by the API-price value you treat the plan as worth per month (api_value_usd_per_month). Left empty, the dashboard says 'not set' instead of guessing.",
+    "anthropic": {"plan": "", "monthly_usd": null, "api_value_usd_per_month": null},
+    "openai":    {"plan": "", "monthly_usd": null, "api_value_usd_per_month": null},
+    "google":    {"plan": "", "monthly_usd": null, "api_value_usd_per_month": null}
+  }
+}
