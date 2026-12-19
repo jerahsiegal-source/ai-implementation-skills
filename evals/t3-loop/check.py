@@ -1,4 +1,4 @@
-"""Local package/inventory checks for the T3 loop skills; no model calls or behavioral claims."""
+"""Local package/inventory checks for the t3-loop skill; no model calls or behavioral claims."""
 
 import json
 import re
@@ -8,15 +8,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGES = {
-    "t3-loop2": {
-        "references": {"orchestration.md", "planner.md", "reviewer-brief.md"},
-        "inventory": "orchestration.md",
-        "checkpoints": [
-            ("claude-opus-5-5", "effort", "medium"),
-            ("claude-fable-5-2", "effort", "high"),
-            ("gpt-6.2-astra", "reasoningEffort", "high"),
-        ],
-    },
     "t3-loop": {
         "references": {"reviewer-brief.md"},
         "team": {
@@ -43,13 +34,6 @@ LATER_MODELS = {
                      "values": ["low", "medium", "high", "xhigh"]}],
     },
 }
-SHARED_CHECKPOINTS = [
-    ("claude-haiku-5-5", "effort", "low"),
-    ("claude-sonnet-5-5", "effort", "medium"),
-    ("gpt-6-luna", "reasoningEffort", "low"),
-    ("gpt-6.1-terra", "reasoningEffort", "medium"),
-    ("gpt-6.2-sol", "reasoningEffort", "medium"),
-]
 
 
 def check(condition, message):
@@ -88,31 +72,11 @@ for name, spec in PACKAGES.items():
                   f"{name}: link leaves the package and breaks once installed: {path.name}: {target}")
             check((path.parent / target.split("#")[0]).exists(), f"{name}: broken link: {path.name}: {target}")
 
-    if "team" in spec:  # the entry names only the models it uses
-        team = set(re.findall(r"^\| [^|]+ \| `([^`]+)` \| `([^`]+): ([^`]+)` \|", entry, re.M))
-        check(team == spec["team"], f"{name}: team table differs")
-        for model_id, control, value in team:
-            model = base_models.get(model_id) or LATER_MODELS[model_id]
-            options = {o["id"]: o for o in model["options"]}
-            check(value in options[control]["values"], f"{name}: unsupported setting {model_id} {control}={value}")
-        print(f"PASS {name}: metadata, references, links, {len(team)} team models and settings")
-        continue
-
-    inventory = (package / "references" / spec["inventory"]).read_text(encoding="utf-8")
-    rows = re.findall(r"^\| `([^`]+)` \| `([^`]+): ([^`]+)` \|", inventory, re.M)
-    listed = {row[0] for row in rows}
-    models = dict(base_models)
-    models.update({m: LATER_MODELS[m] for m in listed if m in LATER_MODELS})
-    check(len(rows) == len(listed) == len(models), f"{name}: inventory row count mismatch")
-    check(listed == set(models), f"{name}: inventory model set mismatch")
-    for model_id, control, value in rows:
-        option = next((o for o in models[model_id].get("options", []) if o["id"] == control), None)
-        check(option is not None, f"{name}: unknown control {model_id}/{control}")
-        check(str(option.get("default")).lower() == value, f"{name}: wrong default {model_id}/{control}")
-    for model_id, control, value in spec["checkpoints"] + SHARED_CHECKPOINTS:
-        check(model_id in models, f"{name}: required model missing from inventory: {model_id}")
-        options = {o["id"]: o for o in models[model_id]["options"]}
+    # the entry names only the models it uses
+    team = set(re.findall(r"^\| [^|]+ \| `([^`]+)` \| `([^`]+): ([^`]+)` \|", entry, re.M))
+    check(team == spec["team"], f"{name}: team table differs")
+    for model_id, control, value in team:
+        model = base_models.get(model_id) or LATER_MODELS[model_id]
+        options = {o["id"]: o for o in model["options"]}
         check(value in options[control]["values"], f"{name}: unsupported setting {model_id} {control}={value}")
-        check(f"`{model_id}`" in inventory, f"{name}: required model not named: {model_id}")
-    print(f"PASS {name}: metadata, {len(spec['references'])} references, links, "
-          f"{len(rows)} model IDs/defaults, required settings")
+    print(f"PASS {name}: metadata, references, links, {len(team)} team models and settings")

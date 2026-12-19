@@ -1,6 +1,6 @@
 # T3 Loop validation
 
-> **Retired package.** The `t3-loop` described here was removed on 2026-12-11. The current `t3-loop` is a different skill that reuses the name, alongside `t3-loop2` (see [the T3 README](../../t3/README.md)). These notes are history; `check.py` now checks the two current packages.
+> **Retired package.** The `t3-loop` described here was removed on 2026-12-11. The current `t3-loop` is a different skill that reuses the name (see [the T3 README](../../t3/README.md)). These notes are history; `check.py` now checks the current package.
 
 2026-12-11. Scope: first-version package and workflow validation. Paid quality/cost/time comparisons are deferred. These are package checks and desk walkthroughs, not execution of the future T3 Loop on a real project.
 
