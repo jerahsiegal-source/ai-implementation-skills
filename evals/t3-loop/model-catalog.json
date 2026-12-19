@@ -1,0 +1,817 @@
+{
+  "capturedDate": "2026-12-11",
+  "source": "T3 orchestrator_capabilities",
+  "queries": [
+    null,
+    "gpt",
+    "opus",
+    "sonnet",
+    "haiku",
+    "fable",
+    "neon",
+    "mythos"
+  ],
+  "scope": "Catalog exposure and reported delegation eligibility; not a paid authentication/performance test.",
+  "uniqueEnabledModels": 23,
+  "providers": [
+    {
+      "providerInstanceId": "codex",
+      "displayName": "Codex",
+      "driverKind": "codex",
+      "canRunChildTask": true,
+      "canRunCrossProviderChildTask": true,
+      "constraints": [],
+      "modelIds": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-5.6-luna"
+      ]
+    },
+    {
+      "providerInstanceId": "codex_2",
+      "displayName": "Codex-2",
+      "driverKind": "codex",
+      "canRunChildTask": true,
+      "canRunCrossProviderChildTask": true,
+      "constraints": [],
+      "modelIds": [
+        "gpt-6.2-sol",
+        "gpt-6.2-astra",
+        "gpt-6.1-terra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-luna",
+        "gpt-6-sol",
+        "gpt-5.6-luna"
+      ]
+    },
+    {
+      "providerInstanceId": "claudeAgent",
+      "displayName": "Claude-Max",
+      "driverKind": "claudeAgent",
+      "canRunChildTask": true,
+      "canRunCrossProviderChildTask": true,
+      "constraints": [],
+      "modelIds": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-fable-5-2",
+        "claude-haiku-5-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5",
+        "claude-fable-5-1",
+        "claude-fable-5"
+      ]
+    },
+    {
+      "providerInstanceId": "claudeAgent_2",
+      "displayName": "Claude-teacher",
+      "driverKind": "claudeAgent",
+      "canRunChildTask": true,
+      "canRunCrossProviderChildTask": true,
+      "constraints": [],
+      "modelIds": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-fable-5-2",
+        "claude-haiku-5-5",
+        "claude-opus-5",
+        "claude-opus-4-8",
+        "claude-opus-4-7",
+        "claude-opus-4-6",
+        "claude-opus-4-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
+        "claude-haiku-4-5",
+        "claude-fable-5-1",
+        "claude-fable-5"
+      ]
+    },
+    {
+      "providerInstanceId": "cursor",
+      "displayName": "Grok Build",
+      "driverKind": "cursor",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    },
+    {
+      "providerInstanceId": "opencode",
+      "displayName": "OpenCode",
+      "driverKind": "opencode",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    },
+    {
+      "providerInstanceId": "antigravity",
+      "displayName": "Antigravity",
+      "driverKind": "antigravity",
+      "canRunChildTask": true,
+      "canRunCrossProviderChildTask": true,
+      "constraints": [],
+      "modelIds": [
+        "gemini-4-hydrogen"
+      ]
+    },
+    {
+      "providerInstanceId": "fx",
+      "displayName": "fx",
+      "driverKind": "fx",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    },
+    {
+      "providerInstanceId": "kiro",
+      "displayName": "Kiro",
+      "driverKind": "kiro",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    },
+    {
+      "providerInstanceId": "muse",
+      "displayName": "Muse Code",
+      "driverKind": "muse",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    },
+    {
+      "providerInstanceId": "pi",
+      "displayName": "Pi",
+      "driverKind": "pi",
+      "canRunChildTask": false,
+      "canRunCrossProviderChildTask": false,
+      "constraints": [
+        "Provider instance is disabled."
+      ],
+      "modelIds": []
+    }
+  ],
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "low"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "label": "GPT-6.1 Terra",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "low"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-astra",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-luna",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-6-sol",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultra"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "options": [
+        {
+          "id": "reasoningEffort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "serviceTier",
+          "values": [
+            "default",
+            "priority"
+          ],
+          "default": "default"
+        },
+        {
+          "id": "cyberAccessProgram",
+          "values": [
+            "standard"
+          ],
+          "default": "standard"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5-5",
+      "label": "Claude Opus 5.5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "label": "Claude Sonnet 5.5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "label": "Claude Haiku 5.5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-5",
+      "label": "Claude Opus 5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-8",
+      "label": "Claude Opus 4.8",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-7",
+      "label": "Claude Opus 4.7",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "xhigh"
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-6",
+      "label": "Claude Opus 4.6",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "contextWindow",
+          "values": [
+            "200k",
+            "1m"
+          ],
+          "default": "1m"
+        }
+      ]
+    },
+    {
+      "id": "claude-opus-4-5",
+      "label": "Claude Opus 4.5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "fastMode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-5",
+      "label": "Claude Sonnet 5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        }
+      ]
+    },
+    {
+      "id": "claude-sonnet-4-6",
+      "label": "Claude Sonnet 4.6",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max",
+            "ultrathink"
+          ],
+          "default": "high"
+        },
+        {
+          "id": "contextWindow",
+          "values": [
+            "200k",
+            "1m"
+          ],
+          "default": "200k"
+        }
+      ]
+    },
+    {
+      "id": "claude-haiku-4-5",
+      "label": "Claude Haiku 4.5",
+      "options": [
+        {
+          "id": "thinking",
+          "values": [
+            false,
+            true
+          ],
+          "default": true
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5-1",
+      "label": "Claude Fable 5.1",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-fable-5",
+      "label": "Claude Fable 5",
+      "options": [
+        {
+          "id": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max",
+            "ultrathink"
+          ],
+          "default": "medium"
+        },
+        {
+          "id": "ultracode",
+          "values": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "options": [
+        {
+          "id": "thought_level",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ],
+          "default": "high"
+        }
+      ]
+    }
+  ]
+}
